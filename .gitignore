@@ -1,0 +1,15 @@
+# containerlab 생성물
+clab-*/
+.clab.yml.bak
+
+# 이미지, 대용량 파일
+*.tar
+*.tar.xz
+*.tar.gz
+*.bin
+
+# 비밀 정보
+*.key
+*.pem
+id_*
+.env
