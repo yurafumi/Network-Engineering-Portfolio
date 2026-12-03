@@ -1,0 +1,61 @@
+name: campus
+
+mgmt:
+  network: campus-mgmt
+  ipv4-subnet: 172.30.30.0/24
+
+topology:
+  nodes:
+    isp:
+      kind: frr
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.30.30.11
+    edge:
+      kind: frr
+      image: quay.io/frrouting/frr:10.7.1
+      mgmt-ipv4: 172.30.30.12
+    core1:
+      kind: arista_ceos
+      image: ceos:4.37.0F
+      mgmt-ipv4: 172.30.30.13
+    core2:
+      kind: arista_ceos
+      image: ceos:4.37.0F
+      mgmt-ipv4: 172.30.30.14
+    access1:
+      kind: arista_ceos
+      image: ceos:4.37.0F
+      mgmt-ipv4: 172.30.30.15
+    access2:
+      kind: arista_ceos
+      image: ceos:4.37.0F
+      mgmt-ipv4: 172.30.30.16
+    svc1:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool:latest
+      mgmt-ipv4: 172.30.30.21
+    pc-user:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool:latest
+      mgmt-ipv4: 172.30.30.22
+    pc-guest:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool:latest
+      mgmt-ipv4: 172.30.30.23
+    pc-admin:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool:latest
+      mgmt-ipv4: 172.30.30.24
+  links:
+    - endpoints: [ "access1:eth1", "core1:eth1" ]
+    - endpoints: [ "access1:eth2", "core2:eth1" ]
+    - endpoints: [ "access2:eth1", "core1:eth2" ]
+    - endpoints: [ "access2:eth2", "core2:eth2" ]
+    - endpoints: [ "core1:eth3", "core2:eth3" ]
+    - endpoints: [ "core1:eth4", "edge:eth1" ]
+    - endpoints: [ "core2:eth4", "edge:eth2" ]
+    - endpoints: [ "edge:eth3", "isp:eth1" ]
+    - endpoints: [ "access1:eth3", "pc-user:eth1" ]
+    - endpoints: [ "access1:eth4", "pc-guest:eth1" ]
+    - endpoints: [ "access2:eth3", "svc1:eth1" ]
+    - endpoints: [ "access2:eth4", "pc-admin:eth1" ]

@@ -5,8 +5,6 @@
 이 문서는 Redundant Enterprise Campus Network를 구축한 과정을 정리합니다.
 기본 설정에서 시작해 스위칭, 라우팅, 네트워크 서비스, 보안, 검증 순서로 계층적으로 진행합니다.
 
-구현 상태는 섹션별 `Status`로 표시하고, 완료한 항목은 체크합니다.
-
 ---
 
 # Implementation Order
@@ -25,17 +23,15 @@
 
 # 1. Basic Device Configuration
 
-Status: In progress
-
 모든 장비에 일관된 기본 설정을 먼저 적용합니다.
 
 Tasks completed:
 
-- [ ] 호스트네임 지정
-- [ ] 관리 계정 설정
-- [ ] SSH 원격 관리 설정
-- [ ] 로그인 배너 설정
-- [ ] 설정 저장
+- [x] 호스트네임 지정
+- [x] 관리 계정 설정
+- [x] SSH 원격 관리 설정
+- [x] 로그인 배너 설정
+- [x] 설정 저장
 
 Purpose:
 
@@ -44,42 +40,44 @@ Purpose:
 ---
 
 # 2. Layer 2 Configuration
-
-Status: Planned
-
 액세스 계층에서 VLAN을 분리하고 단말을 연결합니다.
 
 Tasks completed:
 
-- [ ] VLAN 생성 (10 USERS, 20 SERVERS, 30 GUEST, 99 MGMT)
-- [ ] Access 포트 지정
-- [ ] 802.1Q Trunk 구성 (Access ↔ Core)
-- [ ] Spanning Tree 구성 (core1 root)
-- [ ] 미사용 포트 비활성화
-- [ ] cEOS에서 지원하는 L2 보호 기능 확인 (미지원 항목은 사유 기록)
+- [x] VLAN 생성 (10 USERS, 20 SERVERS, 30 GUEST, 99 MGMT)
+- [x] Access 포트 지정
+- [x] 802.1Q Trunk 구성 (Access ↔ Core)
+- [x] Spanning Tree 구성
+- [x] 미사용 포트 비활성화
+- [x] L2 보호 기능
 
 Purpose:
 
-VLAN 분리는 트래픽을 구분하고, STP는 이중 연결에서 L2 루프를 막습니다.
+#### Design Decision – Root Bridge Priority
+MSTP Root Bridge는 priority 값을 직접 지정하는 대신 `root primary / secondary` 명령을 사용했다.직접 priority 값(4096*)을 설정할 수도 있지만, `root primary / secondary`를 사용하면 설정만 보고도 각 코어의 역할을 바로 파악할 수 있어 유지보수성과 설정 가독성이 더 좋다고 판단했다.
+
+#### Unused Port Handling
+실제 물리 스위치에서는 사용하지 않는 액세스 포트를 administratively shutdown 하는 것이 일반적인 보안 설정이다. containerlab 환경에서는 topology에 정의된 링크에 필요한 cEOS 인터페이스만 생성되므로 별도의 미사용 포트가 존재하지 않았다. 따라서 해당 항목은 환경 특성상 별도 설정 없이 처리하였다.
+
+#### PortFast는 단말 포트 / BPDU Guard는 global default
+#### Core->Access 방향 Root Guard 개별 지정
+#### VLAN 분리는 트래픽을 구분하고, STP는 L2 루프를 막는다.
 
 ---
 
 # 3. Layer 3 Configuration
 
-Status: Planned
-
 코어에서 VLAN 간 라우팅을 처리합니다.
 
 Tasks completed:
 
-- [ ] 코어 SVI 구성
-- [ ] 코어 ↔ Edge, 코어 ↔ 코어 라우티드 링크 구성
-- [ ] Loopback 구성
-- [ ] 관리 SVI 구성 (Access 스위치)
+- [x] 코어 SVI 구성
+- [x] 코어 ↔ Edge, 코어 ↔ 코어 라우티드 링크 구성
+- [x] Loopback 구성
+- [x] 관리 SVI 구성 (Access 스위치)
 
 Purpose:
-
-코어 스위치가 Inter-VLAN routing을 담당해 라우터 의존도를 줄입니다.
+Inter-VLAN routing
 
 ---
 

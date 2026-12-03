@@ -1,0 +1,95 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "isp",
+      "position": {
+        "x": 320,
+        "y": 20
+      }
+    },
+    {
+      "id": "edge",
+      "position": {
+        "x": 140,
+        "y": 220
+      }
+    },
+    {
+      "id": "core1",
+      "position": {
+        "x": 50,
+        "y": 340
+      }
+    },
+    {
+      "id": "core2",
+      "position": {
+        "x": 240,
+        "y": 340
+      }
+    },
+    {
+      "id": "access1",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "icon": "pe"
+    },
+    {
+      "id": "access2",
+      "position": {
+        "x": 280,
+        "y": 480
+      },
+      "icon": "pe"
+    },
+    {
+      "id": "svc1",
+      "position": {
+        "x": 215,
+        "y": 640
+      },
+      "icon": "server",
+      "interfacePattern": "eth{n}"
+    },
+    {
+      "id": "pc-user",
+      "position": {
+        "x": -70,
+        "y": 640
+      },
+      "icon": "client",
+      "interfacePattern": "eth{n}"
+    },
+    {
+      "id": "pc-guest",
+      "position": {
+        "x": 70,
+        "y": 640
+      },
+      "icon": "client",
+      "interfacePattern": "eth{n}"
+    },
+    {
+      "id": "pc-admin",
+      "position": {
+        "x": 355,
+        "y": 640
+      },
+      "icon": "controller",
+      "interfacePattern": "eth{n}"
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

@@ -6,18 +6,18 @@
 
 | Hostname | Type | Role | mgmt IP | Loopback |
 |---|---|---|---|---|
-| isp | FRR | 인터넷 역할 | 172.20.20.11 | 192.0.2.1/32 (시험 대상) |
-| edge | FRR | 경계 라우터, NAT/PAT | 172.20.20.12 | 10.255.10.3/32 |
-| core1 | cEOS | L3 Core, VRRP Master, STP root | 172.20.20.13 | 10.255.10.1/32 |
-| core2 | cEOS | L3 Core, VRRP Backup | 172.20.20.14 | 10.255.10.2/32 |
-| access1 | cEOS | L2 Access | 172.20.20.15 | - |
-| access2 | cEOS | L2 Access | 172.20.20.16 | - |
-| svc1 | Linux | DHCP 서버 | 172.20.20.21 | - |
-| pc-user | Linux | VLAN 10 단말 | 172.20.20.22 | - |
-| pc-guest | Linux | VLAN 30 단말 | 172.20.20.23 | - |
-| pc-admin | Linux | VLAN 99 관리 단말 | 172.20.20.24 | - |
+| isp | FRR | 인터넷 역할 | 172.30.30.11 | 192.0.2.1/32 |
+| edge | FRR | 경계 라우터, NAT/PAT | 172.30.30.12 | 10.255.10.3/32 |
+| core1 | cEOS | L3 Core, VRRP Master, STP root | 172.30.30.13 | 10.255.10.1/32 |
+| core2 | cEOS | L3 Core, VRRP Backup | 172.30.30.14 | 10.255.10.2/32 |
+| access1 | cEOS | L2 Access | 172.30.30.15 | - |
+| access2 | cEOS | L2 Access | 172.30.30.16 | - |
+| svc1 | Linux | DHCP 서버 | 172.30.30.21 | - |
+| pc-user | Linux | VLAN 10 단말 | 172.30.30.22 | - |
+| pc-guest | Linux | VLAN 30 단말 | 172.30.30.23 | - |
+| pc-admin | Linux | VLAN 99 관리 단말 | 172.30.30.24 | - |
 
-관리망(containerlab mgmt): `172.20.20.0/24`
+관리망(containerlab mgmt): `172.30.30.0/24`
 
 ## Links
 
@@ -27,10 +27,10 @@
 | 2 | access1:eth2 | core2:eth1 | trunk | - |
 | 3 | access2:eth1 | core1:eth2 | trunk | - |
 | 4 | access2:eth2 | core2:eth2 | trunk | - |
-| 5 | core1:eth3 | core2:eth3 | Core 간 L3 | 10.10.255.8/30 |
-| 6 | core1:eth4 | edge:eth1 | L3 point-to-point | 10.10.255.0/30 |
-| 7 | core2:eth4 | edge:eth2 | L3 point-to-point | 10.10.255.4/30 |
-| 8 | edge:eth3 | isp:eth1 | WAN | 203.0.113.0/30 |
+| 5 | core1:eth3 | core2:eth3 | Core 간 L3 | 10.10.255.4/31 |
+| 6 | core1:eth4 | edge:eth1 | L3 point-to-point | 10.10.255.0/31 |
+| 7 | core2:eth4 | edge:eth2 | L3 point-to-point | 10.10.255.2/31 |
+| 8 | edge:eth3 | isp:eth1 | WAN | 203.0.113.0/31 |
 | 9 | access1:eth3 | pc-user:eth1 | VLAN 10 | - |
 | 10 | access1:eth4 | pc-guest:eth1 | VLAN 30 | - |
 | 11 | access2:eth3 | svc1:eth1 | VLAN 20 | - |
@@ -58,10 +58,10 @@
 
 | Link | Address |
 |---|---|
-| core1 ↔ edge | core1 10.10.255.1, edge 10.10.255.2 |
-| core2 ↔ edge | core2 10.10.255.5, edge 10.10.255.6 |
-| core1 ↔ core2 | core1 10.10.255.9, core2 10.10.255.10 |
-| edge ↔ isp | isp 203.0.113.1, edge 203.0.113.2 |
+| core1 ↔ edge | core1 10.10.255.0/31, edge 10.10.255.1/31 |
+| core2 ↔ edge | core2 10.10.255.2/31, edge 10.10.255.3/31 |
+| core1 ↔ core2 | core1 10.10.255.4/31, core2 10.10.255.5/31 |
+| edge ↔ isp | isp 203.0.113.0/31, edge 203.0.113.1/31 |
 
 ## Routing
 
