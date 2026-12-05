@@ -23,18 +23,18 @@
 
 | # | A | B | Purpose | Network |
 |---|---|---|---|---|
-| 1 | access1:eth1 | core1:eth1 | trunk | - |
-| 2 | access1:eth2 | core2:eth1 | trunk | - |
-| 3 | access2:eth1 | core1:eth2 | trunk | - |
-| 4 | access2:eth2 | core2:eth2 | trunk | - |
-| 5 | core1:eth3 | core2:eth3 | Core 간 L3 | 10.10.255.4/31 |
+| 1 | access1:eth1 | core1:eth1 | trunk | vlan 10,20,30,99 |
+| 2 | access1:eth2 | core2:eth1 | trunk | vlan 10,20,30,99 |
+| 3 | access2:eth1 | core1:eth2 | trunk | vlan 10,20,30,99 |
+| 4 | access2:eth2 | core2:eth2 | trunk | vlan 10,20,30,99 |
+| 5 | core1:eth3 | core2:eth3 | trunk | vlan 10,20,30,99 |
 | 6 | core1:eth4 | edge:eth1 | L3 point-to-point | 10.10.255.0/31 |
 | 7 | core2:eth4 | edge:eth2 | L3 point-to-point | 10.10.255.2/31 |
 | 8 | edge:eth3 | isp:eth1 | WAN | 203.0.113.0/31 |
-| 9 | access1:eth3 | pc-user:eth1 | VLAN 10 | - |
-| 10 | access1:eth4 | pc-guest:eth1 | VLAN 30 | - |
-| 11 | access2:eth3 | svc1:eth1 | VLAN 20 | - |
-| 12 | access2:eth4 | pc-admin:eth1 | VLAN 99 | - |
+| 9 | access1:eth3 | pc-user:eth1 | access | vlan 10 |
+| 10 | access1:eth4 | pc-guest:eth1 | access | vlan 30 |
+| 11 | access2:eth3 | svc1:eth1 | access | vlan 20 |
+| 12 | access2:eth4 | pc-admin:eth1 | access | vlan 99 |
 
 코어-액세스를 이중 연결하므로 **L2 루프 방지를 위해 STP가 필요합니다.**
 

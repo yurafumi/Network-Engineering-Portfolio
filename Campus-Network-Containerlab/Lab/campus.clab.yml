@@ -18,34 +18,78 @@ topology:
       kind: arista_ceos
       image: ceos:4.37.0F
       mgmt-ipv4: 172.30.30.13
+      startup-delay: 0
     core2:
       kind: arista_ceos
       image: ceos:4.37.0F
       mgmt-ipv4: 172.30.30.14
+      startup-delay: 0
     access1:
       kind: arista_ceos
       image: ceos:4.37.0F
       mgmt-ipv4: 172.30.30.15
+      startup-delay: 30
     access2:
       kind: arista_ceos
       image: ceos:4.37.0F
       mgmt-ipv4: 172.30.30.16
+      startup-delay: 30
     svc1:
       kind: linux
       image: ghcr.io/srl-labs/network-multitool:latest
       mgmt-ipv4: 172.30.30.21
+      startup-delay: 50
+      binds:
+        - ./configs/svc1/dnsmasq.conf:/etc/dnsmasq-dhcp.conf:ro
+      exec:
+        - sudo ip link set dev eth1 up
+        - sudo ip route flush default dev eth0
+        - sudo ip addr replace 10.10.20.10/24 dev eth1
+        - sudo ip route replace default via 10.10.20.1 dev eth1
+        - sudo dnsmasq -C /etc/dnsmasq-dhcp.conf
     pc-user:
       kind: linux
       image: ghcr.io/srl-labs/network-multitool:latest
       mgmt-ipv4: 172.30.30.22
+      startup-delay: 100
+      # stages:
+      #   configure:
+      #     wait-for:
+      #       - node: svc1
+      #         stage: healthy
+      exec:
+        - sudo ip link set dev eth1 up
+        - sudo ip route flush default dev eth0
+        - sudo busybox udhcpc -i eth1 -b -t 3 -T 3 -A 10
     pc-guest:
       kind: linux
       image: ghcr.io/srl-labs/network-multitool:latest
       mgmt-ipv4: 172.30.30.23
+      startup-delay: 100
+      # stages:
+        # configure:
+        #   wait-for:
+        #     - node: svc1
+        #       stage: healthy
+      exec:
+        - sudo ip link set dev eth1 up
+        - sudo ip route flush default dev eth0
+        - sudo busybox udhcpc -i eth1 -b -t 3 -T 3 -A 10
     pc-admin:
       kind: linux
       image: ghcr.io/srl-labs/network-multitool:latest
       mgmt-ipv4: 172.30.30.24
+      startup-delay: 100
+      # stages:
+      #   configure:
+      #     wait-for:
+      #       - node: svc1
+      #         stage: healthy
+      exec:
+        - sudo ip link set dev eth1 up
+        - sudo ip route flush default dev eth0
+        - sudo ip addr replace 10.10.99.10/24 dev eth1
+        - sudo ip route replace default via 10.10.99.1 dev eth1
   links:
     - endpoints: [ "access1:eth1", "core1:eth1" ]
     - endpoints: [ "access1:eth2", "core2:eth1" ]
@@ -53,8 +97,11 @@ topology:
     - endpoints: [ "access2:eth2", "core2:eth2" ]
     - endpoints: [ "core1:eth3", "core2:eth3" ]
     - endpoints: [ "core1:eth4", "edge:eth1" ]
+      mtu: 1500
     - endpoints: [ "core2:eth4", "edge:eth2" ]
+      mtu: 1500
     - endpoints: [ "edge:eth3", "isp:eth1" ]
+      mtu: 1500
     - endpoints: [ "access1:eth3", "pc-user:eth1" ]
     - endpoints: [ "access1:eth4", "pc-guest:eth1" ]
     - endpoints: [ "access2:eth3", "svc1:eth1" ]

@@ -83,16 +83,14 @@ Inter-VLAN routing
 
 # 4. Gateway Redundancy
 
-Status: Planned
-
 코어 스위치 두 대로 VLAN 게이트웨이를 이중화합니다.
 
 Tasks completed:
 
-- [ ] VLAN별 VRRP 그룹 구성 (VIP .1)
-- [ ] Master/Backup priority 지정 (110 / 100)
-- [ ] Preemption 설정
-- [ ] 코어 장애 시 Master 전환 확인
+- [x] VLAN별 VRRP 그룹 구성 (VIP .1)
+- [x] Master/Backup priority 지정 (110 / 100)
+- [x] Preemption 설정
+- [x] 코어 장애 시 Master 전환 확인 (간단한 failover 테스트 확인)
 
 Purpose:
 
@@ -102,16 +100,14 @@ Purpose:
 
 # 5. Dynamic Routing
 
-Status: Planned
-
 코어와 Edge 사이를 OSPF로 연결합니다.
 
 Tasks completed:
 
-- [ ] OSPF Area 0 구성
-- [ ] point-to-point 링크 지정
-- [ ] 사용자 VLAN SVI를 passive-interface로 지정
-- [ ] Edge에서 default route 전파
+- [x] OSPF Area 0 구성
+- [x] point-to-point 링크 지정
+- [x] 사용자 VLAN SVI를 passive-interface로 지정
+- [x] Edge에서 default route 전파
 
 Purpose:
 
@@ -121,15 +117,13 @@ Purpose:
 
 # 6. Network Services
 
-Status: Planned
-
 중앙 서버에서 주소를 배포합니다.
 
 Tasks completed:
 
-- [ ] DHCP 서버 구성 (dnsmasq)
-- [ ] VLAN 10, 30 DHCP 풀 구성
-- [ ] 코어 SVI에 DHCP relay 구성
+- [x] DHCP 서버 구성 (dnsmasq)
+- [x] VLAN 10, 30 DHCP 풀 구성
+- [x] 코어 SVI에 DHCP relay 구성
 
 Purpose:
 
@@ -184,13 +178,13 @@ Status: Planned
 
 Verified:
 
-- [ ] 인터페이스 상태
-- [ ] VLAN / Trunk
-- [ ] STP 동작
-- [ ] Inter-VLAN routing
-- [ ] VRRP failover
-- [ ] OSPF 인접 관계와 경로
-- [ ] DHCP 주소 할당
+- [x] 인터페이스 상태
+- [x] VLAN / Trunk
+- [x] STP 동작
+- [x] Inter-VLAN routing
+- [x] VRRP failover
+- [x] OSPF 인접 관계와 경로
+- [x] DHCP 주소 할당
 - [ ] NAT 변환
 - [ ] ACL 동작
 - [ ] End-to-end 연결

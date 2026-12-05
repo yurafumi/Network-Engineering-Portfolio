@@ -11,7 +11,8 @@
       "position": {
         "x": 320,
         "y": 20
-      }
+      },
+      "icon": "cloud"
     },
     {
       "id": "edge",
