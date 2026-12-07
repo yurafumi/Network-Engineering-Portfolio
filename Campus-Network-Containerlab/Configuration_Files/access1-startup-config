@@ -1,0 +1,81 @@
+! Startup-config last modified at Mon Dec  7 11:00:15 2026 by root
+! device: access1 (cEOSLab, EOS-4.37.0F-51574443.4370F (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$3tzMx45gBygZVyBX$SZGnEZZegk1yLei.V.L7BY8SeAi.MgTKh5QqmVpDYM6n8Frg5nZVltVWmvG5QJQ6DuBeLRlfQ.91RQM3QbE2r/
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+service routing protocols model multi-agent
+!
+hostname access1
+!
+spanning-tree mode mstp
+spanning-tree edge-port bpduguard default
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name USERS
+!
+vlan 20
+   name SERVERS
+!
+vlan 30
+   name GUEST
+!
+vlan 99
+   name MGMT
+!
+banner login
+Authorized users only.
+Unauthorized access is prohibited.
+EOF
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   switchport trunk allowed vlan 10,20,30,99
+   switchport mode trunk
+!
+interface Ethernet2
+   switchport trunk allowed vlan 10,20,30,99
+   switchport mode trunk
+!
+interface Ethernet3
+   switchport access vlan 10
+   spanning-tree portfast edge
+!
+interface Ethernet4
+   switchport access vlan 30
+   spanning-tree portfast edge
+!
+interface Management0
+   ip address 172.30.30.15/24
+!
+interface Vlan10
+!
+interface Vlan20
+!
+interface Vlan30
+!
+interface Vlan99
+   ip address 10.10.99.4/24
+!
+no ip routing
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+end
