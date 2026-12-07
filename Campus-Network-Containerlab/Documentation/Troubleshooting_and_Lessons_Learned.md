@@ -19,9 +19,26 @@ P2P routed link이므로 RFC 3021 기반 /31 사용
 ### Lesson Learned
 - /30 대역에서 /31 대역으로 수정 후 네트워크/브로드캐스트 주소를 절약해서 기존 라우팅만으로 .11까지 사용되었던 것을 .5 까지 절약할 수 있었다.
 
+## Issue 2 — MSTP Root 선출과 포트 역할별 보호 정책
+### Problem
+코어와 액세스 스위치 사이에 이중 링크를 구성한 뒤 show spanning-tree를 확인했을 때, Access2가 MST0의 Root Bridge로 선출되어 있었다. 설계상 Root 역할은 Core 1이 맡고, Core 2는 Core 1 장애 시 Root 역할을 이어받도록 의도했다.  Verification show spanning tree 1.png
 
+### Root Cause
+초기 구성에서 스위치들의 MST0 우선순위가 모두 32768로 같았다. 우선순위가 같으면 Bridge ID의 MAC 주소가 선출을 결정하므로 Access2가 Root가 됐다.
 
-## Issue 2 – OSPF 기기간 MTU 불일치 문제
+### Solution
+- Core 1에 root primary, Core 2에 root secondary를 적용했다. priority 값을 직접 지정할 수 도 있었지만 설정을 읽을 때 각 코어의 의도된 역할을 바로 파악할 수 있도록 역할이 드러나는 명령을 선택했다.
+- 단말 포트 보호. PC와 서버가 연결된 포트에 PortFast를 적용하고 BPDU Guard는 전역 기본값으로 설정했다. 전역 설정은 PortFast 상태인 포트에 적용되므로 단말 포트에 스위치가 연결되어 BPDU가 들어오면 해당 포트를 차단할 수 있다. 
+- Root 보호. 코어에서 액세스 스위치로 향하는 포트에는 Root Guard를 개별 적용했다. 해당 포트가 superior BPDU를 받으면 root-inconsistent 상태로 전환되어 그 포트를 통해 Root 역할이 액세스 계층으로 넘어가는 것을 막는다.
+- 미사용 포트 처리. 이번 토폴로지에서 확인한 포트는 모두 링크에 사용 중이어서 별도로 shutdown할 포트가 없다. 물리 장비에서 같은 구성을 적용할 때는 토폴로지와 실제 포트 목록을 대조해 미사용 포트를 식별한다.
+
+### Verification
+show spanning-tree에서 MST0 Root ID가 Core 1의 Bridge ID와 일치하는지 확인한다. Core 1 장애를 일으켜 Core 2의 Root 전환을 확인했다.
+
+### Lesson Learned
+VLAN은 브로드캐스트 도메인을 나누고, MSTP는 이중 링크에서 L2 루프를 막는다. 이중화 구성을 검증할 때는 링크 상태와 함께 어떤 장비가 Root인지 확인해야 한다. PortFast, BPDU Guard, Root Guard도 포트가 단말을 연결하는지 하위 스위치를 연결하는지에 따라 적용 위치를 정한다.
+
+## Issue 3 – OSPF 기기간 MTU 불일치 문제
 
 ### Problem
 OSPF 설정 중 라우터간 exSTART 상태가 발생. (neighbor관계는 되었으나 라우팅 광고 교환 전)
@@ -53,7 +70,7 @@ interface 설정에서 MTU 1500 을 확인
 
 
 
-## Issue 3 - Service Network Failure
+## Issue 4 - Service Network Failure
 
 ### Problem
 ```
@@ -108,7 +125,7 @@ PING 10.10.20.1 (10.10.20.1) 56(84) bytes of data.
 나중에 자동화 배포를 위해서도 YAML 파일을 작성하는데 있어서는 충분한 사전 검증이 필요하다.
 
 
-## Issue 4 DHCP Default Route Conflict
+## Issue 5 - DHCP Default Route Conflict
 
 #### Problem
 
@@ -207,3 +224,101 @@ default via 10.10.10.1 dev eth1
 - Management Plane과 Data Plane의 경로를 명확히 분리해야 한다.
 - 가상 네트워크 실습 환경에서는 플랫폼이 자동으로 생성하는 네트워크 설정도 고려해야 한다.
 - 자동화된 인프라 배포에서는 서비스 간 실행 시점의 차이와 재시도 메커니즘을 고려해야 한다.
+
+
+## Issue 6 - Edge -> ISP Default Route Conflict
+
+### Problem
+Edge 라우터에서 containerlab의 기본 경로가 WAN 경로보다 우선되어 ping 8.8.8.8 은 정상 작동 했지만 실제 라우팅 경로는 설계한 경로가 아닌 다른 경로로 라우팅 되고 있었음.
+
+### Root Cause
+FRR에서 show ip route를 확인한 결과, eth3의 정적 기본 경로가 있었지만 eth0의 관리망 기본 경로에 K>*가 표시됐다. Linux의 ip route get 192.0.2.1에서도 via 172.30.30.1 dev eth0가 확인됐다. 두 기본 경로가 같은 라우팅 테이블에 있었다.
+
+### Solution
+FRR Edge에서 ip -4 route flush default dev eth0를 직접 실행하자 192.0.2.1의 조회 결과가 
+```via 203.0.113.0 dev eth3 src 203.0.113.1```로 바뀌었다. 같은 명령을 YAML의 exec에 넣었을 때는 재배포 후에도 관리망 기본 경로가 남아 있었다.
+
+MikroTik CHR로 교체한 뒤에는 관리 포트 ether1과 관리망 기본 경로가 mgmt VRF에, ISP 방향 기본 경로가 main VRF에 있는 것을 확인했다.
+
+### Verification
+```
+[admin@edge] > ip route print                
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC, o - OSPF; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS     GATEWAY             ROUTING-TABLE  DISTANCE
+0  As  0.0.0.0/0       203.0.113.0         main                  1
+  DAo+ 10.10.10.0/24   10.10.255.0%ether2  main                110
+  DAo+ 10.10.10.0/24   10.10.255.2%ether3  main                110
+  DAo+ 10.10.20.0/24   10.10.255.0%ether2  main                110
+  DAo+ 10.10.20.0/24   10.10.255.2%ether3  main                110
+  DAo+ 10.10.30.0/24   10.10.255.0%ether2  main                110
+  DAo+ 10.10.30.0/24   10.10.255.2%ether3  main                110
+  DAo+ 10.10.99.0/24   10.10.255.0%ether2  main                110
+  DAo+ 10.10.99.0/24   10.10.255.2%ether3  main                110
+  DAc  10.10.255.0/31  ether2              main                  0
+  DAc  10.10.255.2/31  ether3              main                  0
+  DAo  10.255.10.1/32  10.10.255.0%ether2  main                110
+  DAo  10.255.10.2/32  10.10.255.2%ether3  main                110
+  DAc  10.255.10.3/32  lo                  main                  0
+  DAc  203.0.113.0/31  ether4              main                  0
+;;; clab-mgmt
+1  As  0.0.0.0/0       172.30.30.1@mgmt    mgmt                  1
+  DAc  172.30.30.0/24  ether1@mgmt         mgmt                  0
+  ```
+
+
+### Lesson Learned
+- VRF의 개념을 실제 예시로 경험 할 수 있었다.
+관리망과 실습 트래픽을 VRF로 분리하면 두 기본 경로를 독립적으로 사용할 수 있다.
+기본 경로가 설정돼 있어도 목적지 조회와 실제 송신 인터페이스를 확인해야 한다. 
+
+
+## Issue 7 - PAT설정을 위해 Edge를 FRR에서 MikroTik CHR로 교체
+
+### Problem
+PAT를 설정하는 과정에서 기존 cEOS-lab 4.37.0F의 L3 포트에서는 ip nat 명령이 인식되지 않았다. 
+
+### Root Cause
+cEOS 내부의 지원 제한 원인까지는 확인하지 못했다. 아마도 cEOS-lab 버전의 제한과 물리적 NAT 동작을 하는 arista 장비의 특성때문이라 생각된다.
+
+### Solution
+기존 버전을 campus-frr-baseline 태그로 보존하고 Containerlab에서 MikroTik CHR로 교체했다. ISP는 FRR로 유지했다. 
+교체 후에는 기존 주소 체계와 OSPF Area 0을 복원하고, VLAN 10·30에서 ISP lo까지의 통신과 NAT 변환을 검증했다.
+
+### Verification
+```
+[admin@edge] > ip firewall connection/print detail where srcnat=yes
+Flags: S - SEEN-REPLY; C - CONFIRMED; s - SRCNAT
+0 SCs protocol=icmp src-address=10.10.10.156 dst-address=192.0.2.1
+      reply-src-address=192.0.2.1 reply-dst-address=203.0.113.1 icmp-type=8
+      icmp-code=0 icmp-id=3 timeout=0s orig-packets=81 orig-bytes=6 804
+      orig-fasttrack-packets=0 orig-fasttrack-bytes=0 repl-packets=81
+      repl-bytes=6 804 repl-fasttrack-packets=0 repl-fasttrack-bytes=0
+      orig-rate=0bps repl-rate=0bps
+ 
+1 SCs protocol=icmp src-address=10.10.30.171 dst-address=192.0.2.1
+      reply-src-address=192.0.2.1 reply-dst-address=203.0.113.1 icmp-type=8
+      icmp-code=0 icmp-id=4 timeout=0s orig-packets=76 orig-bytes=6 384
+      orig-fasttrack-packets=0 orig-fasttrack-bytes=0 repl-packets=76
+      repl-bytes=6 384 repl-fasttrack-packets=0 repl-fasttrack-bytes=0
+      orig-rate=0bps repl-rate=0bps
+
+
+[admin@edge] > ip firewall nat print stats
+Columns: CHAIN, ACTION, BYTES, PACKETS
+# CHAIN   ACTION   BYTES  PACKETS
+;;; Campus USERS PAT
+0 srcnat  src-nat     84        1
+;;; Campus GUEST PAT
+1 srcnat  src-nat     84        1
+```
+
+### Lesson Learned
+- 이번 단계의 목표는 장비 CLI에서 PAT를 구성하고 변환 결과를 확인하는 것이었다. 기존 FRR의 vtysh에서는 PAT를 구성할 수 없었고, cEOS-lab의 L3 포트에서도 ip nat 명령이 인식되지 않았다. 따라서 코어·액세스와 ISP는 유지하고 PAT를 담당하는 Edge 한 대를 교체하기로 했다.
+
+- 후보의 필수 조건은 장비 CLI에서 OSPF와 PAT를 모두 구성할 수 있고, Containerlab에 배포할 수 있을 것이었다. 여기에 이미지 준비 과정, 비용, 현재 VM의 메모리 여유를 비교했다.
+
+- 그 중 조건에 부합하는 건 VyOS 와 MikroTik RouterOS 였는데 배포 용이성과 메모리 자원을 고려하여 MikroTik을 선택했다. 실제로 RAM 할당량이 cEOS 2GB 에 비해 대폭 줄어든 400mb 정도이다.
+하지만 무료 라이센스 기능의 한계로 속도 제한 1mbps가 걸려있다.
+
+- 이런 문제를 사전 예방 하기 위해선 처음 설계가 중요할 것이다. 앞으로 이런 것들을 경험을 통해 더알아가고 싶다.

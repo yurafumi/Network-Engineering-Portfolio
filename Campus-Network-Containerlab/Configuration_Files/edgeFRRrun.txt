@@ -1,0 +1,120 @@
+
+Hello, this is FRRouting (version 10.7.1_git).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+edge# show ip ospf
+ OSPF Routing Process, Router ID: 10.255.10.3
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 44m24s ago
+ Last SPF duration 62 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ This router is an ASBR (injecting external routing information)
+ Number of external LSA 1. Checksum Sum 0x0000901f
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 3, Active: 3
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   SPF algorithm executed 4 times
+   Number of LSA 3
+   Number of router LSA 3. Checksum Sum 0x00017adb
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 0. Checksum Sum 0x00000000
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+
+edge# show ip ospf nei
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.10.1       0 Full/-          44m36s            33.537s 10.10.255.0     eth1:10.10.255.1                     0     0     0
+10.255.10.2       0 Full/-          44m28s            31.177s 10.10.255.2     eth2:10.10.255.3                     0     0     0
+
+edge# show ip ospf interface
+eth1 is up
+  ifindex 164, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.10.255.1/31, Broadcast 255.255.255.255, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.255.10.3, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.224s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 1
+eth2 is up
+  ifindex 184, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.10.255.3/31, Broadcast 255.255.255.255, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.255.10.3, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.224s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOWER_UP,LOOPBACK,RUNNING>
+  Internet Address 10.255.10.3/32, Broadcast 10.255.10.3, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.255.10.3, Network Type LOOPBACK, Cost: 0
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 0
+
+edge# show ip route
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+S>* 0.0.0.0/0 [1/0] via 203.0.113.0, eth3, weight 1, 00:45:15
+O>* 10.10.10.0/24 [110/20] via 10.10.255.0, eth1, weight 1, 00:44:41
+  *                        via 10.10.255.2, eth2, weight 1, 00:44:41
+O>* 10.10.20.0/24 [110/20] via 10.10.255.0, eth1, weight 1, 00:44:41
+  *                        via 10.10.255.2, eth2, weight 1, 00:44:41
+O>* 10.10.30.0/24 [110/20] via 10.10.255.0, eth1, weight 1, 00:44:41
+  *                        via 10.10.255.2, eth2, weight 1, 00:44:41
+O>* 10.10.99.0/24 [110/20] via 10.10.255.0, eth1, weight 1, 00:44:41
+  *                        via 10.10.255.2, eth2, weight 1, 00:44:41
+C>* 10.10.255.0/31 is directly connected, eth1, weight 1, 00:45:15
+L>* 10.10.255.1/32 is directly connected, eth1, weight 1, 00:45:15
+C>* 10.10.255.2/31 is directly connected, eth2, weight 1, 00:45:15
+L>* 10.10.255.3/32 is directly connected, eth2, weight 1, 00:45:15
+O>* 10.255.10.1/32 [110/20] via 10.10.255.0, eth1, weight 1, 00:44:49
+O>* 10.255.10.2/32 [110/20] via 10.10.255.2, eth2, weight 1, 00:44:41
+L * 10.255.10.3/32 is directly connected, lo, weight 1, 00:45:15
+C>* 10.255.10.3/32 is directly connected, lo, weight 1, 00:45:15
+C>* 172.30.30.0/24 is directly connected, eth0, weight 1, 00:45:16
+L>* 172.30.30.12/32 is directly connected, eth0, weight 1, 00:45:16
+C>* 203.0.113.0/31 is directly connected, eth3, weight 1, 00:45:15
+L>* 203.0.113.1/32 is directly connected, eth3, weight 1, 00:45:15
+edge# 

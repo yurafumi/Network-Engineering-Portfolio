@@ -133,16 +133,14 @@ Purpose:
 
 # 7. Internet Connectivity
 
-Status: Planned
-
-Edge에서 인터넷 방향 통신을 제공합니다.
+Edge에서 ISP 방향 통신을 제공합니다.
 
 Tasks completed:
 
-- [ ] Edge ↔ ISP WAN 링크 구성
-- [ ] Edge default route 구성
-- [ ] Edge PAT 구성
-- [ ] ISP 시험 대상(192.0.2.1)으로 변환 확인
+- [x] Edge ↔ ISP WAN 링크 구성
+- [x] Edge default route 구성
+- [x] Edge PAT 구성
+- [x] ISP 시험 대상(192.0.2.1)으로 변환 확인
 
 Purpose:
 
@@ -185,7 +183,7 @@ Verified:
 - [x] VRRP failover
 - [x] OSPF 인접 관계와 경로
 - [x] DHCP 주소 할당
-- [ ] NAT 변환
+- [x] NAT 변환
 - [ ] ACL 동작
 - [ ] End-to-end 연결
 
