@@ -6,15 +6,15 @@
 
 **Observation**
 
-기본 Alpine 이미지의 512 MiB RAM 할당 상태에서 OS 인식 메모리는 468 MiB, 사용량은 약 37 MiB였습니다.
+기본 Alpine 이미지의 512 MB RAM 할당 상태에서 OS 인식 메모리는 468 MB, 사용량은 약 37 MiB였습니다.
 
 **Action**
 
-노드 메모리 할당량을 128 MiB로 변경하고 필수 네트워크 패키지(iproute2, curl, bind-tools, dnsmasq)를 설치하였습니다.
+노드 메모리 할당량을 128 MB로 변경하고 필수 네트워크 패키지(iproute2, curl, bind-tools, dnsmasq)를 설치하였습니다.
 
 **Verification**
 
-128 MiB 할당 상태에서 정상 부팅하였으며, 패키지 설치 후 OS 인식 메모리 91 MiB, 사용량 33 MiB, 가용 메모리 52 MiB, Swap 사용량 2 MiB를 확인하였습니다. 커스텀 이미지 저장 및 구동도 확인하였습니다.
+128 MiB 할당 상태에서 정상 부팅하였으며, 패키지 설치 후 OS 인식 메모리 91 MiB, 사용량 33 MB, 가용 메모리 52 MB, Swap 사용량 2 MB를 확인하였습니다. 커스텀 이미지 저장 및 구동도 확인하였습니다.
 
 **Lessons Learned**
 
