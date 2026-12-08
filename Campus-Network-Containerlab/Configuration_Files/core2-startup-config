@@ -1,4 +1,4 @@
-! Startup-config last modified at Mon Dec  7 11:00:37 2026 by root
+! Startup-config last modified at Tue Dec  8 10:25:36 2026 by root
 ! device: core2 (cEOSLab, EOS-4.37.0F-51574443.4370F (engineering build))
 !
 no aaa root
@@ -94,6 +94,11 @@ interface Vlan99
    vrrp 99 ipv4 10.10.99.1
    vrrp 99 tracked-object EDGEUPLINK decrement 20
 !
+ip access-list SSH-MGMT
+   10 permit tcp 10.10.99.0/24 any eq ssh
+   20 permit tcp host 172.30.30.1 any eq ssh
+   30 deny ip any any
+!
 ip routing
 !
 ip route 0.0.0.0/0 172.20.20.1
@@ -111,5 +116,8 @@ router ospf 1
    network 10.10.255.2/31 area 0.0.0.0
    network 10.255.10.2/32 area 0.0.0.0
    max-lsa 12000
+!
+management ssh
+   ip access-group SSH-MGMT in
 !
 end

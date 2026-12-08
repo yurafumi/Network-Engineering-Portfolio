@@ -7,7 +7,7 @@
 | Hostname | Type | Role | mgmt IP | Loopback |
 |---|---|---|---|---|
 | isp | FRR | 인터넷 역할 | 172.30.30.11 | 192.0.2.1/32 |
-| edge | FRR | 경계 라우터, NAT/PAT | 172.30.30.12 | 10.255.10.3/32 |
+| edge | MikroTik CHR | 경계 라우터, NAT/PAT | 172.30.30.12 | 10.255.10.3/32 |
 | core1 | cEOS | L3 Core, VRRP Master, STP root | 172.30.30.13 | 10.255.10.1/32 |
 | core2 | cEOS | L3 Core, VRRP Backup | 172.30.30.14 | 10.255.10.2/32 |
 | access1 | cEOS | L2 Access | 172.30.30.15 | - |

@@ -1,4 +1,4 @@
-# Redundant Enterprise Campus Network
+# Enterprise Campus Network
 
 ## Project Overview
 
@@ -6,7 +6,7 @@ containerlab으로 구축한 이중화 기업 캠퍼스 네트워크입니다.
 
 collapsed core 구조를 기반으로 다음을 중점으로 설계했습니다.
 
-- High availability
+- High core availability
 - Network segmentation
 - Secure management
 - Dynamic routing
@@ -15,7 +15,6 @@ collapsed core 구조를 기반으로 다음을 중점으로 설계했습니다.
 
 YAML과 config만으로 같은 랩을 재현할 수 있습니다.
 
-> 진행 상황은 [Implementation Guide](Documentation/Implementation_Guide.md)의 `Status`를 참고하세요.
 
 ---
 
@@ -23,22 +22,22 @@ YAML과 config만으로 같은 랩을 재현할 수 있습니다.
 
 | 항목 | 내용 |
 |---|---|
-| Host | RHEL (VS Code Remote SSH) |
+| Host | RHEL 9 |
 | Tools | containerlab, Docker |
-| Nodes | Arista cEOS 4.37.0F, FRRouting, Linux 컨테이너 |
+| Nodes | Arista cEOS 4.37.0F, Mikrotik RouterOS, FRRouting, Linux 컨테이너 |
 
 ---
 
 # Network Topology
 
-![Topology](Topology/topology.drawio.png)
+![Topology](Topology/Topology.png)
 
 ## Architecture
 
 구성 요소는 다음과 같습니다.
 
 - ISP 라우터 (FRR): 인터넷 역할
-- Edge 라우터 (FRR): 인터넷 경계 라우팅, NAT/PAT
+- Edge 라우터 (Mikrotik RouterOS): 인터넷 경계 라우팅, NAT/PAT
 - Layer 3 Core 스위치 2대 (cEOS): 라우팅과 게이트웨이 이중화
 - Layer 2 Access 스위치 2대 (cEOS): 사용자 연결
 - 중앙 DHCP 서버 (Linux 컨테이너)
@@ -111,9 +110,7 @@ sudo containerlab destroy -t campus.clab.yml
 
 # Verification & Testing
 
-Layer 1~3 순서로 검증합니다. 결과는 [Verification/](Verification/)에 텍스트로 기록합니다.
-
-Verified:
+Layer 1~3 순서로 검증합니다. 결과는 [Verification](Verification/)에 텍스트로 기록합니다.
 
 ### Layer 1
 - Interface status
@@ -135,16 +132,7 @@ Verified:
 - ACL operation
 - End-to-end connectivity
 
-Example verification commands:
 
-```text
-show vlan
-show interfaces trunk
-show spanning-tree
-show vrrp brief
-show ip ospf neighbor
-show ip route
-```
 
 ---
 
@@ -152,28 +140,19 @@ show ip route
 
 구축 중 겪은 문제는 아래 문서에 기록합니다.
 
-`Documentation/Troubleshooting_and_Lessons_Learned.md`
+[Documentation/Troubleshooting_and_Lessons_Learned.md](Documentation/Troubleshooting_and_Lessons_Learned.md)
 
 ---
 
 # Project Skills Demonstrated
 
 - Enterprise network design
-- Arista EOS / FRRouting configuration
+- OS configuration
 - VLAN implementation
 - Layer 2/Layer 3 switching
 - Routing protocols
-- High availability design
+- Core availability design
 - Network security
 - Infrastructure services
-- Network verification and troubleshooting
+- Verification and troubleshooting
 
----
-
-# Future Improvements
-
-- 방화벽 구성
-- AAA 인증
-- 네트워크 모니터링
-- Syslog / NTP
-- DHCP failover

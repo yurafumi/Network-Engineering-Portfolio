@@ -3,89 +3,210 @@
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
   "scriptButtonAnnotations": [],
-  "groupStyleAnnotations": [],
+  "groupStyleAnnotations": [
+    {
+      "id": "group-1",
+      "name": "Office VLAN10 (10.10.10.0/24)",
+      "level": "1",
+      "position": {
+        "x": -536.0477482017459,
+        "y": 410
+      },
+      "width": 300,
+      "height": 200,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "parentId": "group-6",
+      "groupId": "group-6",
+      "zIndex": -1
+    },
+    {
+      "id": "group-2",
+      "name": "GUEST VLAN30 (10.10.30.0/24)",
+      "level": "1",
+      "position": {
+        "x": -536.0477482017459,
+        "y": 697.4807991857407
+      },
+      "width": 300,
+      "height": 200,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "parentId": "group-6",
+      "groupId": "group-6",
+      "zIndex": -1
+    },
+    {
+      "id": "group-3",
+      "name": "IT ROOM",
+      "level": "1",
+      "position": {
+        "x": -1.2031476783121207,
+        "y": 308.1645944616713
+      },
+      "width": 568,
+      "height": 661,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "zIndex": -1
+    },
+    {
+      "id": "group-4",
+      "name": "SERVER VLAN 30 (10.10.30.0/24)",
+      "level": "1",
+      "position": {
+        "x": 72.79685232168788,
+        "y": 752.4807991857407
+      },
+      "width": 172,
+      "height": 145,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "labelPosition": "bottom-center",
+      "parentId": "group-3",
+      "groupId": "group-3",
+      "zIndex": -1
+    },
+    {
+      "id": "group-5",
+      "name": "ADMIN VLAN 99 (10.10.99.0/24)",
+      "level": "1",
+      "position": {
+        "x": 322.0370660445457,
+        "y": 745.0707054984493
+      },
+      "width": 178,
+      "height": 153,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "labelPosition": "bottom-center",
+      "parentId": "group-3",
+      "groupId": "group-3",
+      "zIndex": -1
+    },
+    {
+      "id": "group-6",
+      "name": "CAMPUS",
+      "level": "1",
+      "position": {
+        "x": -706.8316269619481,
+        "y": 308.1645944616713
+      },
+      "width": 667,
+      "height": 665,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#bbbebf",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "zIndex": -1
+    }
+  ],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
     {
+      "id": "core1",
+      "position": {
+        "x": 191.29685232168788,
+        "y": 420
+      },
+      "groupId": "group-3"
+    },
+    {
+      "id": "core2",
+      "position": {
+        "x": 340,
+        "y": 420
+      },
+      "groupId": "group-3"
+    },
+    {
+      "id": "access1",
+      "position": {
+        "x": 178.79685232168788,
+        "y": 598.6645944616713
+      },
+      "icon": "pe",
+      "groupId": "group-3"
+    },
+    {
+      "id": "access2",
+      "position": {
+        "x": 351.0370660445457,
+        "y": 590
+      },
+      "icon": "pe",
+      "groupId": "group-3"
+    },
+    {
+      "id": "svc1",
+      "position": {
+        "x": 138.79685232168788,
+        "y": 790.4500299549715
+      },
+      "icon": "server",
+      "interfacePattern": "eth{n}",
+      "groupId": "group-4"
+    },
+    {
+      "id": "pc-user",
+      "position": {
+        "x": -413.33162696194813,
+        "y": 482.03076923076935
+      },
+      "icon": "client",
+      "interfacePattern": "eth{n}",
+      "groupId": "group-1"
+    },
+    {
+      "id": "pc-guest",
+      "position": {
+        "x": -406.0477482017459,
+        "y": 766.9982238242897
+      },
+      "icon": "switch",
+      "interfacePattern": "eth{n}",
+      "groupId": "group-2"
+    },
+    {
+      "id": "pc-admin",
+      "position": {
+        "x": 391.0370660445457,
+        "y": 797.5707054984493
+      },
+      "icon": "controller",
+      "interfacePattern": "eth{n}",
+      "groupId": "group-5"
+    },
+    {
       "id": "isp",
       "position": {
-        "x": 320,
-        "y": 20
+        "x": -39.83162696194813,
+        "y": 160
       },
       "icon": "cloud"
     },
     {
       "id": "edge",
       "position": {
-        "x": 140,
-        "y": 220
+        "x": 262.7968523216879,
+        "y": 280
       }
-    },
-    {
-      "id": "core1",
-      "position": {
-        "x": 50,
-        "y": 340
-      }
-    },
-    {
-      "id": "core2",
-      "position": {
-        "x": 240,
-        "y": 340
-      }
-    },
-    {
-      "id": "access1",
-      "position": {
-        "x": 0,
-        "y": 480
-      },
-      "icon": "pe"
-    },
-    {
-      "id": "access2",
-      "position": {
-        "x": 280,
-        "y": 480
-      },
-      "icon": "pe"
-    },
-    {
-      "id": "svc1",
-      "position": {
-        "x": 215,
-        "y": 640
-      },
-      "icon": "server",
-      "interfacePattern": "eth{n}"
-    },
-    {
-      "id": "pc-user",
-      "position": {
-        "x": -70,
-        "y": 640
-      },
-      "icon": "client",
-      "interfacePattern": "eth{n}"
-    },
-    {
-      "id": "pc-guest",
-      "position": {
-        "x": 70,
-        "y": 640
-      },
-      "icon": "client",
-      "interfacePattern": "eth{n}"
-    },
-    {
-      "id": "pc-admin",
-      "position": {
-        "x": 355,
-        "y": 640
-      },
-      "icon": "controller",
-      "interfacePattern": "eth{n}"
     }
   ],
   "edgeAnnotations": [],

@@ -322,3 +322,32 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 하지만 무료 라이센스 기능의 한계로 속도 제한 1mbps가 걸려있다.
 
 - 이런 문제를 사전 예방 하기 위해선 처음 설계가 중요할 것이다. 앞으로 이런 것들을 경험을 통해 더알아가고 싶다.
+
+
+## cEOS-lab SVI ACL 제한으로 인한 ACL Alternative
+
+### Problem
+
+GUEST VLAN의 내부 네트워크 접근을 제한하기 위해 Core 스위치의 SVI에 ACL을 적용하려 했으나, cEOS 가상 플랫폼에서 다음 오류가 발생하였다.
+
+`access-group not supported on this hardware platform`
+
+### Root Cause
+
+현재 사용 중인 cEOS 4.37.0F 환경에서는 SVI에 대한 IP ACL 적용이 지원되지 않았다.
+
+### Solution
+
+ACL 적용 위치를 Core 스위치의 SVI에서 Access1의 Ethernet4 인터페이스로 변경하였다. Inbound ACL을 적용하여 GUEST 단말의 트래픽을 네트워크 진입 단계에서 필터링하도록 구성하였다.
+
+### Verification
+
+- USERS, SERVERS, MGMT VLAN 접근 차단 확인
+- DHCP 주소 할당 정상 동작 확인
+- VRRP VIP 및 외부망 통신 정상 확인
+- VRRP Failover 이후에도 동일한 보안 정책 유지 확인
+
+### Lessons Learned
+
+- ACL 적용 위치는 장비의 기능 지원 범위와 네트워크 구조를 함께 고려하여 결정해야 한다.
+- 앞단에 ACL을 사용하면 코어 스위치 전환과 관계없이 보안 정책을 유지할 수 있다. 또한 GUEST 연결 포트가 추가될 경우 해당 포트에도 ACL을 적용해야 한다. (유지보수의 용이함 저하)
