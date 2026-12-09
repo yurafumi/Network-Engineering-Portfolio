@@ -2,7 +2,11 @@ annotations: []
 smart_annotations: []
 nodes:
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname core1
+          end
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -52,7 +56,11 @@ nodes:
         type: physical
         slot: 4
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname core2
+          end
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -97,7 +105,20 @@ nodes:
         type: physical
         slot: 3
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname edge
+          !
+          ! In order to avoid entering a configuration dialog on boot, please
+          ! ensure that all interfaces have some IP configuration present here
+          ! such as the example below:
+          !
+          interface range Ethernet 0/0 - 3
+           no ip address
+           shutdown
+          !
+          end
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -142,7 +163,11 @@ nodes:
         type: physical
         slot: 3
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname access1
+          end
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -187,7 +212,11 @@ nodes:
         type: physical
         slot: 3
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname access2
+          end
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -249,8 +278,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -600
-    y: -560
+    x: -280
+    y: -440
     interfaces:
       - id: i0
         label: port
@@ -282,8 +311,8 @@ nodes:
       enable_password: null
     ram: 128
     tags: []
-    x: -760
-    y: -200
+    x: -720
+    y: -80
     interfaces:
       - id: i0
         label: eth0
@@ -315,8 +344,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -760
-    y: -40
+    x: -720
+    y: 0
     interfaces:
       - id: i0
         label: eth0
@@ -348,8 +377,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -160
-    y: 120
+    x: 0
+    y: -80
     interfaces:
       - id: i0
         label: eth0
@@ -381,8 +410,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -40
-    y: -40
+    x: 0
+    y: 0
     interfaces:
       - id: i0
         label: eth0
@@ -390,7 +419,14 @@ nodes:
         type: physical
         slot: 0
   - boot_disk_size: null
-    configuration: []
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname ISP
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
     cpu_limit: null
     cpus: null
     data_volume: null
@@ -407,8 +443,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -440
-    y: -440
+    x: -480
+    y: -320
     interfaces:
       - id: i0
         label: eth0
@@ -438,8 +474,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -560
-    y: -200
+    x: -520
+    y: -80
     interfaces:
       - id: i0
         label: port0
@@ -499,8 +535,8 @@ nodes:
       enable_password: null
     ram: null
     tags: []
-    x: -560
-    y: -40
+    x: -520
+    y: 0
     interfaces:
       - id: i0
         label: port0
@@ -621,37 +657,37 @@ links:
     conditioning: {}
     label: ISP-eth1<->INTERNET-port
   - id: l11
-    n1: n0
-    n2: n11
-    i1: i5
-    i2: i0
-    conditioning: {}
-    label: core1-Ethernet1/0<->unmanaged-switch-0-port0
-  - id: l12
-    n1: n3
-    n2: n12
-    i1: i3
-    i2: i0
-    conditioning: {}
-    label: access1-Ethernet0/2<->unmanaged-switch-1-port0
-  - id: l13
     n1: n11
     n2: n6
     i1: i1
     i2: i0
     conditioning: {}
     label: unmanaged-switch-0-port1<->pc-user-eth0
-  - id: l14
+  - id: l12
     n1: n12
     n2: n7
     i1: i1
     i2: i0
     conditioning: {}
     label: unmanaged-switch-1-port1<->pc-guest-eth0
+  - id: l13
+    n1: n3
+    n2: n11
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: access1-Ethernet0/2<->unmanaged-switch-0-port0
+  - id: l14
+    n1: n3
+    n2: n12
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: access1-Ethernet0/3<->unmanaged-switch-1-port0
 lab:
   description: ''
   notes: ''
-  title: Lab at Tue 10:51 AM
+  title: Campus-Network-CML
   node_staging:
     enabled: false
     start_remaining: true

@@ -11,24 +11,24 @@
 - [x] 불필요한 서비스 정리
 - [x] Custom Alpine Image 저장 및 부팅 확인
 - [x] 노드 배치 및 링크 연결
-- [ ] 전체 노드 동시 구동 및 라이선스 분류 확인
-- [ ] 실제 인터페이스 매핑 및 관리망 문서화
+- [x] 전체 노드 동시 구동 및 라이선스 분류 확인
+- [x] 실제 인터페이스 매핑 및 관리망 문서화
 
 ## 1. Basic Device Configuration
 
-- [ ] 호스트네임 지정
-- [ ] 관리 계정 설정
-- [ ] SSH 원격 관리 설정
-- [ ] 로그인 배너 설정
-- [ ] 설정 저장
+- [x] 호스트네임 지정
+- [x] 관리 계정 설정
+- [x] SSH 원격 관리 설정
+- [x] 로그인 배너 설정
+- [x] 설정 저장
 
 ## 2. Layer 2 Configuration
 
-- [ ] VLAN 생성 (10 USERS, 20 SERVERS, 30 GUEST, 99 MGMT)
-- [ ] Access 포트 지정
-- [ ] 802.1Q Trunk 구성
-- [ ] Rapid PVST+ 및 Root Primary / Secondary 설정
-- [ ] PortFast / BPDU Guard / Root Guard
+- [x] VLAN 생성 (10 USERS, 20 SERVERS, 30 GUEST, 99 MGMT)
+- [x] Access 포트 지정
+- [x] 802.1Q Trunk 구성
+- [x] Rapid PVST+ 및 Root Primary / Secondary 설정
+- [ ] PortFast / BPDU Guard / Root Guard - 다음 작업 여기부터 (12/9)
 - [ ] 미사용 포트 비활성화
 
 ## 3. Layer 3 Configuration
