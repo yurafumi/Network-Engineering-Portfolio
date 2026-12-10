@@ -33,13 +33,15 @@ OS 이미지 자체는 레포지토리에 포함하지 않습니다.
 
 Collapsed Core 구조를 기반으로 Core 및 Access 계층을 이중 연결합니다. 실제 토폴로지와 인터페이스 매핑은 [Topology/](Topology/)에 추가할 예정입니다.
 
-## Technologies (Planned)
+## Technologies
 
 | Technology | Containerlab | Cisco CML |
 |---|---|---|
 | Edge | MikroTik CHR | Cisco IOL |
 | Core / Access | Arista cEOS | Cisco IOL-L2 |
 | STP | MSTP | Rapid PVST+ |
+| Link Aggregation | LACP EtherChannel |
+| STP Protection | BPDU / Root Guard | BPDU / Root / Loop Guard |
 | FHRP | VRRP | HSRP |
 | Routing | OSPF | OSPF |
 | DHCP | dnsmasq / relay | dnsmasq / relay |

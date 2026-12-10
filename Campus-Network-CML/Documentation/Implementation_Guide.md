@@ -27,9 +27,14 @@
 - [x] VLAN 생성 (10 USERS, 20 SERVERS, 30 GUEST, 99 MGMT)
 - [x] Access 포트 지정
 - [x] 802.1Q Trunk 구성
+- [x] Core Interconnect LACP EtherChannel 구성
 - [x] Rapid PVST+ 및 Root Primary / Secondary 설정
-- [ ] PortFast / BPDU Guard / Root Guard - 다음 작업 여기부터 (12/9)
-- [ ] 미사용 포트 비활성화
+- [x] PortFast / BPDU Guard
+- [x] Root Guard / Loop Guard
+- [x] DTP 비활성화
+- [x] Native VLAN 998
+- [x] Parking VLAN 999
+- [x] 미사용 포트 비활성화
 
 ## 3. Layer 3 Configuration
 

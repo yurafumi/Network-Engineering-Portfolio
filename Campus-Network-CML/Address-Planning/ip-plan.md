@@ -17,13 +17,13 @@
 | pc-guest | Alpine Linux | VLAN 30 | - |
 | pc-admin | Alpine Linux | VLAN 99 | - |
 
-## Logical Links (Planned)
+## Logical Links
 
 | A | B | Purpose |
 |---|---|---|
 | access1 | core1 / core2 | 802.1Q trunk |
 | access2 | core1 / core2 | 802.1Q trunk |
-| core1 | core2 | 802.1Q trunk |
+| core1 | core2 | LACP EtherChannel (Po1), 802.1Q trunk |
 | core1 | edge | L3 point-to-point |
 | core2 | edge | L3 point-to-point |
 | edge | isp | WAN |
@@ -57,7 +57,23 @@
 | core1 ↔ core2 | L2 trunk, 별도 L3 주소 없음 |
 | edge ↔ isp | isp 203.0.113.0/31, edge 203.0.113.1/31 |
 
-## Routing & Security (Planned)
+## Core EtherChannel
+
+| Parameter | Value |
+|---|---|
+| Logical Interface | Port-channel1 |
+| Protocol | LACP (IEEE 802.1AX) |
+| Layer | Layer 2 |
+| Switchport Mode | Trunk |
+| Member Interfaces | Ethernet0/2, Ethernet1/0 |
+
+| core1 | core2 |
+|---|---|
+| Ethernet0/2 | Ethernet0/2 |
+| Ethernet1/0 | Ethernet1/0 |
+| Port-channel1 | Port-channel1 |
+
+## Routing & Security 
 
 - OSPF Area 0: core1, core2, edge; VLAN SVI는 passive-interface
 - Edge에서 static default route를 OSPF로 전파
