@@ -1,0 +1,1045 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 7007 bytes\n\
+          !\n! Last configuration change at 11:00:50 UTC Thu Dec 10 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname core1\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\nip cef\n!\n!\n!\n\
+          !\n!\n!\n!\nip audit notify log\nip audit po max-events 100\nno ip domain\
+          \ lookup\nip domain name campus.lab\nlogin on-success log\nno ipv6 cef\n\
+          !\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint TP-self-signed-2039809\n enrollment\
+          \ selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-2039809\n revocation-check\
+          \ none\n rsakeypair TP-self-signed-2039809\n hash sha512\n!\n!\ncrypto pki\
+          \ certificate chain TP-self-signed-2039809\n certificate self-signed 01\n\
+          \  3082042A 30820292 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030\n\
+          \  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967 6E65642D 43657274\n\
+          \  69666963 6174652D 32303339 38303930 1E170D32 36313230 39313133 3531345A\n\
+          \  170D3336 31323038 31313335 31345A30 2E312C30 2A060355 04031323 494F532D\n\
+          \  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38303930\n\
+          \  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030 82018A02 82018100\n\
+          \  B8D5F6CB 7B926E45 6EDC9CAE 497A4568 CA955FFB B8B87628 DE26C494 A5192AF3\n\
+          \  8652EA78 8E58304A C8AA60F1 215E0A7F 112E3CF5 B4E9B8C4 5941D842 508D0222\n\
+          \  08C8C213 D7C2C71D A04665BF C8F0F510 C1616FE6 6BF995C1 68B1417A 31E80F6F\n\
+          \  2DD0876B 46017EE7 00B83C9B DCB46E68 521FB823 4C1BC5D5 F5C5E58E 34296CEE\n\
+          \  A6546FF6 EB0AA409 627B59A4 C8B178BD 7F94B4E7 A9293E69 9756F25A 4EB477AC\n\
+          \  24443DFB C877ABD2 D04991E2 0D5C433C 70E11DC7 D3CF684E 299EB479 0AAB5F57\n\
+          \  C9127FBF A2FCA0F6 12AD8093 E1DE59C8 72B73F87 476C44FD 1837443C 2D0492B7\n\
+          \  53B4284F 91394B70 85FE55C5 ACD5DDFD 43B1D98D 24F69338 5020493B 188894F2\n\
+          \  7B86369F 94095450 0D8C880F 2B9AC162 7D904B12 62AC76F8 5277A548 D818E391\n\
+          \  B9125EB1 0D712CB1 8024B18E 7227A7A3 96430527 862A8900 5489E476 723A3DE9\n\
+          \  FD57F6A5 6004D4E8 0CC629CD DACF3BF9 9063A1BD E5B9C5A1 A9F0EE95 FB2B451B\n\
+          \  0B55FB94 88C3FBAF 1AA64331 53DD46DE 45B5EF97 ED879DE9 2F566001 0519C49B\n\
+          \  02030100 01A35330 51301D06 03551D0E 04160414 1541DA36 0145457A 84A2749F\n\
+          \  D41E329C 05CD1DF0 301F0603 551D2304 18301680 141541DA 36014545 7A84A274\n\
+          \  9FD41E32 9C05CD1D F0300F06 03551D13 0101FF04 05300301 01FF300D 06092A86\n\
+          \  4886F70D 01010D05 00038201 8100175E D050374C C4ABFD5A F34688A0 7C270EE0\n\
+          \  40B5D8CC EEAF2A53 73541FD5 79EC9AE3 EF5BAD18 A63DFD96 ED5DB728 F5D18B64\n\
+          \  F4645F11 16F592C0 2618D2B4 2FE7F631 2275650B BAD071CF 915E1766 5FEDF9EA\n\
+          \  E25BF878 6D605CE0 F06D645A B1DC9A87 804FDAC0 38A5E50E 8AF0041D 0B65B9F9\n\
+          \  07BE6D8D 5C405633 3177A226 1FB06BA1 9158D39B A1FFA277 1878605D FE79BDBA\n\
+          \  96868F0F 4F2FF497 BEC7E876 CDF92FED F59FB2DE 9B1A8D7E A6146919 6A5E1F41\n\
+          \  2FC0B0DE 0CFDD6DC 8331616E D4287821 F41301B3 F5A7762F 094C09C0 3B47BA39\n\
+          \  EFEFDE61 D0F15F15 91C06B05 090D7A11 A60AD0C8 233C8A36 D212DF85 51DC504C\n\
+          \  926709B4 D1BF1F1D 050AE8A1 34682BEE 1342EB97 E51D6265 D069A769 607351CF\n\
+          \  7983EB33 5008C477 351F0B8E D0D0E4A7 8F5F99A3 090CF0D6 8AADF0FC 639DEF41\n\
+          \  8A281DFE 677F05B3 B890B02B 3E0CBB9F F201C5C8 A8B09BB2 ABD10BCB 6431ABAD\n\
+          \  68E3A0F6 FBEAAA78 89B1CD28 456254BC FA2611D2 8BCD8BB3 3E8A7F06 E62C3F66\n\
+          \  C99638AB 83282F02 31675695 2FCC\n  \tquit\n!\n!\nmemory free low-watermark\
+          \ processor 78653\n!\n!\nspanning-tree mode rapid-pvst\nspanning-tree loopguard\
+          \ default\nspanning-tree portfast bpduguard default\nspanning-tree extend\
+          \ system-id\nspanning-tree vlan 10,20,30,99 priority 24576\nenable secret\
+          \ CHANGE_ME_ENABLE_SECRET\n!\nusername\
+          \ admin privilege 15 secret CHANGE_ME_ADMIN_SECRET\n\
+          !\nvlan internal allocation policy ascending\n!\n!\n!\n!\n!\n!\n!\ninterface\
+          \ Loopback0\n ip address 10.255.10.1 255.255.255.0\n!\ninterface Port-channel1\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 998\n\
+          \ switchport trunk allowed vlan 10,20,30,99,100\n switchport mode trunk\n\
+          \ switchport nonegotiate\n!\ninterface Ethernet0/0\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n spanning-tree\
+          \ guard root\n!\ninterface Ethernet0/1\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n spanning-tree\
+          \ guard root\n!\ninterface Ethernet0/2\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99,100\n switchport mode trunk\n switchport nonegotiate\n channel-protocol\
+          \ lacp\n channel-group 1 mode active\n!\ninterface Ethernet0/3\n description\
+          \ TO_EDGE\n no switchport\n ip address 10.10.255.0 255.255.255.254\n ip\
+          \ ospf network point-to-point\n ip ospf 1 area 0\n!\ninterface Ethernet1/0\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 998\n\
+          \ switchport trunk allowed vlan 10,20,30,99,100\n switchport mode trunk\n\
+          \ switchport nonegotiate\n channel-protocol lacp\n channel-group 1 mode\
+          \ active\n!\ninterface Ethernet1/1\n description UNUSED_PORT\n switchport\
+          \ access vlan 999\n switchport mode access\n switchport nonegotiate\n shutdown\n\
+          !\ninterface Ethernet1/2\n description UNUSED_PORT\n switchport access vlan\
+          \ 999\n switchport mode access\n switchport nonegotiate\n shutdown\n!\n\
+          interface Ethernet1/3\n description UNUSED_PORT\n switchport access vlan\
+          \ 999\n switchport mode access\n switchport nonegotiate\n shutdown\n!\n\
+          interface Vlan1\n no ip address\n shutdown\n!\ninterface Vlan10\n ip address\
+          \ 10.10.10.2 255.255.255.0\n standby version 2\n standby 10 ip 10.10.10.1\n\
+          \ standby 10 priority 110\n standby 10 preempt\n ip ospf 1 area 0\n!\ninterface\
+          \ Vlan20\n ip address 10.10.20.2 255.255.255.0\n standby version 2\n standby\
+          \ 20 ip 10.10.20.1\n standby 20 priority 110\n standby 20 preempt\n ip ospf\
+          \ 1 area 0\n!\ninterface Vlan30\n ip address 10.10.30.2 255.255.255.0\n\
+          \ standby version 2\n standby 30 ip 10.10.30.1\n standby 30 priority 110\n\
+          \ standby 30 preempt\n ip ospf 1 area 0\n!\ninterface Vlan99\n ip address\
+          \ 10.10.99.2 255.255.255.0\n standby version 2\n standby 99 ip 10.10.99.1\n\
+          \ standby 99 priority 110\n standby 99 preempt\n ip ospf 1 area 0\n!\ninterface\
+          \ Vlan100\n description CORE_TRANSIT\n ip address 10.10.255.4 255.255.255.254\n\
+          \ ip ospf network point-to-point\n ip ospf 1 area 0\n!\nrouter ospf 1\n\
+          \ router-id 10.255.10.1\n passive-interface default\n no passive-interface\
+          \ Ethernet0/3\n no passive-interface Vlan100\n!\nip forward-protocol nd\n\
+          ip forward-protocol udp\nip forward-protocol udp tftp\n!\n!\nip ftp passive\n\
+          ip telnet tos C0\nip telnet comport enable\nip telnet comport flow level\
+          \ 16\nip telnet comport receive window 4128\nip telnet comport disconnect\
+          \ delay 0\nno ip http server\nip http secure-server\nip tftp arp-glean\n\
+          ip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh stricthostkeycheck\
+          \ accept-new\n!\nno logging btrace\n!\n!\n!\ncontrol-plane\n!\n!\nbanner\
+          \ motd ^C\nAuthorized users only.\nUnauthorized access is prohibited.\n\
+          ^C\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\nline aux 0\n\
+          line vty 0 4\n exec-timeout 0 0\n login local\n transport input ssh\n!\n\
+          !\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: core1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: -200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6906 bytes\n\
+          !\n! Last configuration change at 11:00:50 UTC Thu Dec 10 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname core2\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\nip cef\n!\n!\n!\n\
+          !\n!\n!\n!\nip audit notify log\nip audit po max-events 100\nip domain name\
+          \ campus.lab\nlogin on-success log\nno ipv6 cef\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          crypto pki trustpoint TP-self-signed-2039811\n enrollment selfsigned\n subject-name\
+          \ cn=IOS-Self-Signed-Certificate-2039811\n revocation-check none\n rsakeypair\
+          \ TP-self-signed-2039811\n hash sha512\n!\n!\ncrypto pki certificate chain\
+          \ TP-self-signed-2039811\n certificate self-signed 01\n  3082042A 30820292\
+          \ A0030201 02020101 300D0609 2A864886 F70D0101 0D050030\n  2E312C30 2A060355\
+          \ 04031323 494F532D 53656C66 2D536967 6E65642D 43657274\n  69666963 6174652D\
+          \ 32303339 38313130 1E170D32 36313231 30303833 3731345A\n  170D3336 31323039\
+          \ 30383337 31345A30 2E312C30 2A060355 04031323 494F532D\n  53656C66 2D536967\
+          \ 6E65642D 43657274 69666963 6174652D 32303339 38313130\n  8201A230 0D06092A\
+          \ 864886F7 0D010101 05000382 018F0030 82018A02 82018100\n  F3A311B1 9AE46A53\
+          \ 9030FB2F 279CAA75 4E6C0C9B BE76D8AD B40A535B 64501A70\n  4AC2E7F5 30201D46\
+          \ 371125DA FF810E1B 4B995D58 3F52C00D 922B74C8 A4C704FA\n  49BD2FDA FF5D79BF\
+          \ 1469C9D5 23E6AF7E F745319F D5BD09A0 7E390FC5 3B79ED55\n  6621718A 49AFF6C9\
+          \ 6EF03682 07068291 22A4F49F A0713AF3 075D9D39 2D9FF0EB\n  347E583E 324F0D80\
+          \ 3DD4D17D EAAAB17C 24A15A12 D2061E8A 20ABE8AA E18C3618\n  571C64CB AE5D56C9\
+          \ CC0CDD65 AFB71F0B EBAE67EE 7B995F2B 7B355248 D0FF24CD\n  3C7F634A 83FFCAE4\
+          \ 3EB3C413 E5724E47 D72AA1E7 6D108E79 37DD18A9 50E1CB6F\n  6CB0B73A 2E7D0834\
+          \ 387C2D33 340C4314 78BF5E29 3E4429E9 D679B45E F7F2D26B\n  9F701BA8 4932C2CB\
+          \ 16477FA3 977B6798 F1C1F7D9 7AB956F1 FA4681AA 645973D8\n  464BFB02 F6FD3FFC\
+          \ 00857CD1 D66BF8C6 3143BE4B 2619E396 947AE7F5 4BB52F71\n  DE1592E2 D06EB536\
+          \ F2BBE5CF 1C78AB93 77D0FE32 0C43B9E7 A33AA805 2E40AF5D\n  8431BBC7 DBDCDBC2\
+          \ F8A5917E EFE68F85 1FAC21E7 0E835707 4B0A626E 85940859\n  02030100 01A35330\
+          \ 51301D06 03551D0E 04160414 4427E4BE 48BAB16B 39AFC762\n  3A4A5DD2 D94388B0\
+          \ 301F0603 551D2304 18301680 144427E4 BE48BAB1 6B39AFC7\n  623A4A5D D2D94388\
+          \ B0300F06 03551D13 0101FF04 05300301 01FF300D 06092A86\n  4886F70D 01010D05\
+          \ 00038201 810038A4 DAF1FF67 B01238D5 DF54DADB 23F0E939\n  36C3DDB1 B06B5F0A\
+          \ 787A9022 9D8E7487 1CCC3D5A A50513B9 89654684 90969192\n  2227F3E8 F55566A9\
+          \ 7E36DA12 7E998821 594366F4 4D3F5FC3 B5AD33A8 440C6EB5\n  8DEE9FFE 1992E7C8\
+          \ 1C682C32 5E11C16F 3332C45A 529DE00D 5E58C4EF 250CC0CD\n  4FA81A30 7E139B8A\
+          \ A4D744DF B49CAC87 E9F94837 8D3A1FAE A020E3AF 93571CD9\n  F8089FCD 5DF7424F\
+          \ 1B65794F 7BC92B39 7FFBA3A0 04CC41BD 58C73A5B 353CEAA4\n  491DDBD4 FAFCA66E\
+          \ CD823176 A21F016C 23C975E8 34BB3585 B183E6B6 3DD1D812\n  E48DD71A BEF93B4B\
+          \ 0401D638 62114AB9 9D3E72A2 BEBF6FD5 F30939EA 50B0470E\n  31995431 22C0CA38\
+          \ D31881A8 C771DC4B 196CDC42 C5E642D4 0E01A9AD 6CEC525E\n  ACADCE93 74CEEF65\
+          \ 8BE0BA78 459E6DB1 26453D96 E33FEA44 22D13270 8BBB0A41\n  6F651D44 70B5DEEA\
+          \ C2A93635 C8402BF8 9EFF73AF 5B36DD88 9AEE0A07 49A86C60\n  38A9E38B 7142B00E\
+          \ F1E9457E F62F752E D0D86E8A 59BECD69 FDE8A2CE 890E71C1\n  670A4368 3D184301\
+          \ 9B673ADC 7A21\n  \tquit\n!\n!\nmemory free low-watermark processor 78653\n\
+          !\n!\nspanning-tree mode rapid-pvst\nspanning-tree loopguard default\nspanning-tree\
+          \ portfast bpduguard default\nspanning-tree extend system-id\nspanning-tree\
+          \ vlan 10,20,30,99 priority 28672\nenable secret CHANGE_ME_ENABLE_SECRET\n\
+          !\nusername admin privilege 15 secret CHANGE_ME_ADMIN_SECRET\n\
+          !\nvlan internal allocation policy ascending\n!\n!\n!\n!\n!\n!\n!\ninterface\
+          \ Loopback0\n ip address 10.255.10.2 255.255.255.255\n!\ninterface Port-channel1\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 998\n\
+          \ switchport trunk allowed vlan 10,20,30,99,100\n switchport mode trunk\n\
+          \ switchport nonegotiate\n!\ninterface Ethernet0/0\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n spanning-tree\
+          \ guard root\n!\ninterface Ethernet0/1\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n spanning-tree\
+          \ guard root\n!\ninterface Ethernet0/2\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 998\n switchport trunk allowed vlan\
+          \ 10,20,30,99,100\n switchport mode trunk\n switchport nonegotiate\n channel-protocol\
+          \ lacp\n channel-group 1 mode active\n!\ninterface Ethernet0/3\n description\
+          \ TO_EDGE\n no switchport\n ip address 10.10.255.2 255.255.255.254\n ip\
+          \ ospf network point-to-point\n ip ospf 1 area 0\n!\ninterface Ethernet1/0\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 998\n\
+          \ switchport trunk allowed vlan 10,20,30,99,100\n switchport mode trunk\n\
+          \ switchport nonegotiate\n channel-protocol lacp\n channel-group 1 mode\
+          \ active\n!\ninterface Ethernet1/1\n description UNUSED_PORT\n switchport\
+          \ access vlan 999\n switchport mode access\n switchport nonegotiate\n shutdown\n\
+          !\ninterface Ethernet1/2\n description UNUSED_PORT\n switchport access vlan\
+          \ 999\n switchport mode access\n switchport nonegotiate\n shutdown\n!\n\
+          interface Ethernet1/3\n description UNUSED_PORT\n switchport access vlan\
+          \ 999\n switchport mode access\n switchport nonegotiate\n shutdown\n!\n\
+          interface Vlan1\n no ip address\n shutdown\n!\ninterface Vlan10\n ip address\
+          \ 10.10.10.3 255.255.255.0\n standby version 2\n standby 10 ip 10.10.10.1\n\
+          \ standby 10 preempt\n ip ospf 1 area 0\n!\ninterface Vlan20\n ip address\
+          \ 10.10.20.3 255.255.255.0\n standby version 2\n standby 20 ip 10.10.20.1\n\
+          \ standby 20 preempt\n ip ospf 1 area 0\n!\ninterface Vlan30\n ip address\
+          \ 10.10.30.3 255.255.255.0\n standby version 2\n standby 30 ip 10.10.30.1\n\
+          \ standby 30 preempt\n ip ospf 1 area 0\n!\ninterface Vlan99\n ip address\
+          \ 10.10.99.3 255.255.255.0\n standby version 2\n standby 99 ip 10.10.99.1\n\
+          \ standby 99 preempt\n ip ospf 1 area 0\n!\ninterface Vlan100\n description\
+          \ CORE_TRANSIT\n ip address 10.10.255.5 255.255.255.254\n ip ospf network\
+          \ point-to-point\n ip ospf 1 area 0\n!\nrouter ospf 1\n router-id 10.255.10.2\n\
+          \ passive-interface default\n no passive-interface Ethernet0/3\n no passive-interface\
+          \ Vlan100\n!\nip forward-protocol nd\nip forward-protocol udp\nip forward-protocol\
+          \ udp tftp\n!\n!\nip ftp passive\nip telnet tos C0\nip telnet comport enable\n\
+          ip telnet comport flow level 16\nip telnet comport receive window 4128\n\
+          ip telnet comport disconnect delay 0\nno ip http server\nip http secure-server\n\
+          ip tftp arp-glean\nip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh\
+          \ stricthostkeycheck accept-new\n!\nip rcmd domain-lookup\nno logging btrace\n\
+          !\n!\n!\ncontrol-plane\n!\n!\nbanner motd ^CC\nAuthorized users only.\n\
+          Unauthorized access is prohibited.\n^C\n!\nline con 0\n exec-timeout 0 0\n\
+          \ logging synchronous\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n login\n\
+          \ transport input ssh\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: core2
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: -200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4733 bytes\n\
+          !\n! Last configuration change at 11:00:50 UTC Thu Dec 10 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname edge\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\nip cef\n!\n!\n!\n\
+          !\n!\n!\n!\nip domain name campus.lab\nlogin on-success log\nno ipv6 cef\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint TP-self-signed-2039819\n\
+          \ enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-2039819\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-2039819\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain TP-self-signed-2039819\n certificate\
+          \ self-signed 01\n  3082042A 30820292 A0030201 02020101 300D0609 2A864886\
+          \ F70D0101 0D050030\n  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967\
+          \ 6E65642D 43657274\n  69666963 6174652D 32303339 38313930 1E170D32 36313230\
+          \ 39313133 3534395A\n  170D3336 31323038 31313335 34395A30 2E312C30 2A060355\
+          \ 04031323 494F532D\n  53656C66 2D536967 6E65642D 43657274 69666963 6174652D\
+          \ 32303339 38313930\n  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030\
+          \ 82018A02 82018100\n  B4D700CC 9454C451 C72CF0D4 D67E71C5 6A77BBF1 2FF1EBDE\
+          \ C9A1612B C1C258D2\n  E4502A62 C5C4B5D2 60959FD7 DAD7A7C5 70AB9F2A 0FD54FF9\
+          \ 20A16BE6 CD3FFD03\n  16F8452D 659E2975 9379E98C FB214378 286CCD51 3548BAC0\
+          \ 8F976B72 29031965\n  BD0B8182 00F19E76 67617E9C 38FE7998 5DDDD485 5EE6F58B\
+          \ 05247C33 2F89973E\n  AD52BA2A 8109A3A0 79D24B8F 35BE4002 7500D8B5 615A6713\
+          \ B5CB2246 1F0241C3\n  DBE999B6 90D4D41F B8907E72 C37BF7AB 5D4AE997 F09FB500\
+          \ 4756ED41 EC380255\n  621F1AB6 5EC2A0AD 4B246FAF EB051321 0E848D3D DBC8C123\
+          \ 931CF44D 09B80A54\n  D4BBB74D 5DB8B2CA C5A65009 105EBF1A 5B2581E1 641767C8\
+          \ CE73783F E347E0F3\n  A2B26917 D5E01494 093045F4 70660DB4 B75CC253 4618A45C\
+          \ D87BC275 79E38D71\n  33A3FE03 A07F8A91 18B5B45C 9A71F3E8 2747C535 43DD9DFD\
+          \ 71BFA3D1 0C0D198A\n  FC66FA6A 1DBDFE07 3C39E0E8 90288B4B B824BF0C 253A07FC\
+          \ 4259245D CD199B19\n  E4A9A98F 36670AF2 4E2536E9 F433DB89 FDA7F919 68ECCED9\
+          \ 4FE6A5E1 EE7B9EBB\n  02030100 01A35330 51301D06 03551D0E 04160414 D145C04F\
+          \ BFCE0763 AF09DFDE\n  D888E1D9 A7D03587 301F0603 551D2304 18301680 14D145C0\
+          \ 4FBFCE07 63AF09DF\n  DED888E1 D9A7D035 87300F06 03551D13 0101FF04 05300301\
+          \ 01FF300D 06092A86\n  4886F70D 01010D05 00038201 8100305C 0C4B025B 5BFA44DF\
+          \ DDE44A8E 6BBE6C7D\n  C0D2A6EC 6397F876 61090CD3 582DEDB0 33ADEA92 E03055AB\
+          \ ACC59344 70E6BAA6\n  248C08A1 5752C443 56DE61CA 2CA1C440 01AD368A 0846D7B0\
+          \ 43235238 EF278965\n  9216A6E9 3E4F655F 4363C3B8 FC78EB13 AEB1F8A6 57289C8A\
+          \ 628128F2 6694EB06\n  72C7D0CD C38B4E51 ED06AB61 BC636887 6A25820E 9BF54920\
+          \ 783AF229 B40C9BBB\n  723AA921 F53E0528 7879867D D7E98139 8F4286C3 B7B14EC2\
+          \ B12213DC B2723B7E\n  396E362E C9AB783E AC3A0126 277DEB66 F4866C62 17E57BAC\
+          \ 0CE00852 95F4EF72\n  72F209FD EF7E0746 BAC479AC ADD69FE1 32CA3780 816B66B0\
+          \ 8B018046 ED7C156C\n  C6428567 7F0859B9 23AE38C4 33B33133 79BD6FFA 90F0BB9E\
+          \ 9FB2CB78 CF6A8684\n  166839F8 48D9D81D 7B725693 B6652E85 5FA474D2 A822D46A\
+          \ 30A761B6 BB88A850\n  9B0702EE E9A1CCC3 BDC3C4E5 190C7616 D4183C4C 32D018D7\
+          \ 49602101 E101EBD0\n  5D24021C 123DAE61 FFFBCDE4 C437E167 7654BD20 A5D6D8E3\
+          \ 9EA66C56 23DD0502\n  6669DE29 4D963D48 F177CD56 1EA6\n  \tquit\n!\n!\n\
+          memory free low-watermark processor 79351\n!\n!\nspanning-tree mode rapid-pvst\n\
+          !\nenable secret CHANGE_ME_ENABLE_SECRET\n\
+          !\nusername admin privilege 15 secret CHANGE_ME_ADMIN_SECRET\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface\
+          \ Loopback0\n ip address 10.255.10.3 255.255.255.255\n!\ninterface Ethernet0/0\n\
+          \ ip address 10.10.255.1 255.255.255.254\n ip ospf network point-to-point\n\
+          \ ip ospf 1 area 0\n!\ninterface Ethernet0/1\n ip address 10.10.255.3 255.255.255.254\n\
+          \ ip ospf network point-to-point\n ip ospf 1 area 0\n!\ninterface Ethernet0/2\n\
+          \ description TO_ISP\n ip address 203.0.113.1 255.255.255.254\n!\ninterface\
+          \ Ethernet0/3\n no ip address\n shutdown\n!\nrouter ospf 1\n router-id 10.255.10.3\n\
+          \ default-information originate\n!\nip forward-protocol nd\nip forward-protocol\
+          \ udp\nip forward-protocol udp tftp\n!\nip telnet tos C0\nip telnet comport\
+          \ enable\nip telnet comport flow level 16\nip telnet comport receive window\
+          \ 4128\nip telnet comport disconnect delay 0\n!\nip ftp passive\nno ip http\
+          \ server\nip http secure-server\nip tftp arp-glean\nip tftp blocksize 512\n\
+          ip route 0.0.0.0 0.0.0.0 203.0.113.0\nip ssh bulk-mode 131072\nip ssh stricthostkeycheck\
+          \ accept-new\nip rcmd domain-lookup\nno logging btrace\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nbanner motd ^C\nAuthorized users only.\nUnauthorized access is prohibited.\n\
+          ^C\n!\nline con 0\n exec-timeout 0 0\n activation-character 13\n logging\
+          \ synchronous\nline aux 0\n activation-character 13\nline vty 0 4\n exec-timeout\
+          \ 0 0\n activation-character 13\n login local\n transport input ssh\n!\n\
+          !\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: edge
+    node_definition: iol-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -280
+    y: -320
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4993 bytes\n\
+          !\n! Last configuration change at 11:00:50 UTC Thu Dec 10 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname access1\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\nip cef\n!\n!\n!\n\
+          !\n!\n!\n!\nip audit notify log\nip audit po max-events 100\nno ip domain\
+          \ lookup\nip domain name campus.lab\nlogin on-success log\nno ipv6 cef\n\
+          !\n!\n!\n!\n!\n!\n!\n!\ncrypto pki trustpoint TP-self-signed-2039810\n enrollment\
+          \ selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-2039810\n revocation-check\
+          \ none\n rsakeypair TP-self-signed-2039810\n hash sha512\n!\n!\ncrypto pki\
+          \ certificate chain TP-self-signed-2039810\n certificate self-signed 01\n\
+          \  3082042A 30820292 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030\n\
+          \  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967 6E65642D 43657274\n\
+          \  69666963 6174652D 32303339 38313030 1E170D32 36313230 39313133 3532335A\n\
+          \  170D3336 31323038 31313335 32335A30 2E312C30 2A060355 04031323 494F532D\n\
+          \  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313030\n\
+          \  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030 82018A02 82018100\n\
+          \  E03BB6D2 B2852266 DDC57C63 D941F5C8 BE3BD8C5 72B21772 8AA1B135 DE37DBAA\n\
+          \  506C616F D04D049E 54D816A1 6FB503D7 B5401E9B 5C8D0749 69BF12DE 9C2DBF41\n\
+          \  E654CA66 35C6887A C6671C45 AC9577C9 EFD8A7D4 1ECAA4F1 41456D2C 275CB392\n\
+          \  079A871D 1FC5038B 166CA2B1 06B59D07 82382163 760CF7DB D655D2DE 2CB1194B\n\
+          \  49EF64C8 2418C7D3 B8FAFDC9 E887D688 02494C5D 8AEEA43B 1A19DC33 0CD1472D\n\
+          \  56B38579 BE59A13D D086C160 4EAB1FB6 A29C3718 8C845DF2 2267B053 48D15441\n\
+          \  9829BA3C 1C6BCF5E F229EC00 D24479E5 24A462E1 6F852703 6109B212 3B59C02F\n\
+          \  E3EEC06F ECF6FA3F 8DE5208A 88F9B173 CD3E1907 B66617FF 4018CF73 C59E00AF\n\
+          \  E1964A1F 74C0C3C9 962CEC2A 9F09871C 1ACF7749 FDFBA3BB AF341AB5 431C0CEF\n\
+          \  7A0A8A32 8534ADE5 5AAB3B2A EF448586 52D78D7A 11A7AE0A 2F215F5B D8197CAC\n\
+          \  5537DD99 1B58B5A9 9064D55D 07FFAEA5 50CFE254 021C5A1A 398F96F0 9BB0F4A7\n\
+          \  7DABFD63 9315300D 8FBA0567 AFA09707 0E384104 1423574C C641662F C3D7BCCB\n\
+          \  02030100 01A35330 51301D06 03551D0E 04160414 2CCEF8C0 C453CC5F FE18EE47\n\
+          \  C3D6363E 57DFC199 301F0603 551D2304 18301680 142CCEF8 C0C453CC 5FFE18EE\n\
+          \  47C3D636 3E57DFC1 99300F06 03551D13 0101FF04 05300301 01FF300D 06092A86\n\
+          \  4886F70D 01010D05 00038201 8100B244 FE9E8BF3 77A63A1F 813FB142 EBABE1F9\n\
+          \  0CB14333 475F64B7 4E1C830A 5EDBDBDB 6B03E0EF 908939E1 06692601 0D6DF9BE\n\
+          \  C17A38C0 5426D074 48E0BE0A 10F658F0 A1511EC8 BD4CA930 3288BA57 8860EB3E\n\
+          \  A7CA4ACA 5856A1C6 DB08B8C7 CE7CD347 C4B47AF4 01DE939A 9B8D62E2 DE25B16D\n\
+          \  CB8D6C93 57E08E13 FC8A0787 6402CF8D CFD20AD3 433F3245 F3ED3090 76A5B916\n\
+          \  9AD73A11 2EBEF65F BDF2E2AE B3DA8523 29E87111 AC235F42 C8B74260 5C0EA624\n\
+          \  70F6B285 8D5354D0 AF1E15F2 83AA4B01 34ACD063 F1F50FB1 FC1B10B3 E831F437\n\
+          \  E7D584B5 2015B644 303752FF 02962F30 2157C655 9FC4C81B 9F037714 9A0FDA93\n\
+          \  168875B2 F6044A83 FA0E0EAC F8555461 1C1A4E68 E1AE74DB 1E0AE56A 2EB3BDAA\n\
+          \  4BADCAC5 65C03127 F73009F9 64F92B37 FA68178C 02CF4E10 768AB05C E7D07AAD\n\
+          \  20D04939 E751DA64 BD61B3D3 08AE1547 BEE1C2D6 3348CD22 4D1946B4 B2A8F9C4\n\
+          \  82BA09F6 030BAFD7 6BE13952 80025526 E0F490D5 6AA5998F 218DAB09 A39E5E50\n\
+          \  1B07DB8D 82CDC929 043810A0 23C7\n  \tquit\n!\n!\nmemory free low-watermark\
+          \ processor 78653\n!\n!\nspanning-tree mode rapid-pvst\nspanning-tree loopguard\
+          \ default\nspanning-tree portfast default\nspanning-tree portfast bpduguard\
+          \ default\nspanning-tree extend system-id\nenable secret CHANGE_ME_ENABLE_SECRET\n\
+          !\nusername admin privilege 15 secret CHANGE_ME_ADMIN_SECRET\n\
+          !\nvlan internal allocation policy ascending\n!\n!\n!\n!\n!\n!\n!\ninterface\
+          \ Ethernet0/0\n switchport trunk encapsulation dot1q\n switchport trunk\
+          \ native vlan 998\n switchport trunk allowed vlan 10,20,30,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n!\ninterface Ethernet0/1\n switchport\
+          \ trunk encapsulation dot1q\n switchport trunk native vlan 998\n switchport\
+          \ trunk allowed vlan 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n\
+          !\ninterface Ethernet0/2\n switchport access vlan 10\n switchport mode access\n\
+          !\ninterface Ethernet0/3\n switchport access vlan 30\n switchport mode access\n\
+          !\ninterface Vlan1\n no ip address\n shutdown\n!\ninterface Vlan99\n description\
+          \ MANAGEMENT_SVI\n ip address 10.10.99.4 255.255.255.0\n!\nip default-gateway\
+          \ 10.10.99.1\nip forward-protocol nd\nip forward-protocol udp\nip forward-protocol\
+          \ udp tftp\n!\n!\nip ftp passive\nip telnet tos C0\nip telnet comport enable\n\
+          ip telnet comport flow level 16\nip telnet comport receive window 4128\n\
+          ip telnet comport disconnect delay 0\nno ip http server\nip http secure-server\n\
+          ip tftp arp-glean\nip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh\
+          \ stricthostkeycheck accept-new\n!\nno logging btrace\n!\n!\n!\ncontrol-plane\n\
+          !\n!\nbanner motd ^C\nAuthroized users only.\nUnauthorized access is prohibited.\n\
+          ^C\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\nline aux 0\n\
+          line vty 0 4\n exec-timeout 0 0\n login local\n transport input ssh\n!\n\
+          !\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: access1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -360
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 4995 bytes\n\
+          !\n! Last configuration change at 11:00:50 UTC Thu Dec 10 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname access2\n!\nboot-start-marker\nboot-end-marker\n\
+          !\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\nip cef\n!\n!\n!\n\
+          !\n!\n!\n!\nip audit notify log\nip audit po max-events 100\nip domain name\
+          \ campus.lab\nlogin on-success log\nno ipv6 cef\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          crypto pki trustpoint TP-self-signed-2039817\n enrollment selfsigned\n subject-name\
+          \ cn=IOS-Self-Signed-Certificate-2039817\n revocation-check none\n rsakeypair\
+          \ TP-self-signed-2039817\n hash sha512\n!\n!\ncrypto pki certificate chain\
+          \ TP-self-signed-2039817\n certificate self-signed 01\n  3082042A 30820292\
+          \ A0030201 02020101 300D0609 2A864886 F70D0101 0D050030\n  2E312C30 2A060355\
+          \ 04031323 494F532D 53656C66 2D536967 6E65642D 43657274\n  69666963 6174652D\
+          \ 32303339 38313730 1E170D32 36313230 39313133 3531395A\n  170D3336 31323038\
+          \ 31313335 31395A30 2E312C30 2A060355 04031323 494F532D\n  53656C66 2D536967\
+          \ 6E65642D 43657274 69666963 6174652D 32303339 38313730\n  8201A230 0D06092A\
+          \ 864886F7 0D010101 05000382 018F0030 82018A02 82018100\n  8FEECF99 A075489B\
+          \ CD542A05 60A7351C 146F61D5 93530FC7 6882B281 31C92ED2\n  26AC8DF5 64F3782F\
+          \ 2450147C 6C465A82 091EBB33 EF72D07E AD121C64 AD9A1764\n  17D63C78 014BAFDF\
+          \ 983B9593 335ECB21 3BAB0DDF A1EF311B 0C1E967B 63E06B38\n  ED5F9045 255848AA\
+          \ 2F00542E E2962AB5 ADD2C36E 156E1801 2AD3B963 8CF4ED10\n  D8D4D1C6 B754B5D0\
+          \ 7824A643 4084D3CE 3BE50A4B 920BE354 F333CB00 D830D6B2\n  AE18AC26 193D5579\
+          \ 333CB1BF 8527A14E 94A32A1D 6F5C392F B5408C71 6FFD1CB0\n  BEFD470F 710CC94D\
+          \ 04ABB6E2 169BCD31 18C93938 B0D52BC4 398250C4 D98523B6\n  7FF8BD46 25490DF1\
+          \ 35A46779 0F43E144 FB82DCB4 F211458A 22310D9F 21425528\n  466B1DEE 638249E2\
+          \ 7F5324B3 97643E97 E16F3CA3 6879C267 20C0F461 C53D8BA7\n  4CA8B0DC 04E2E2A6\
+          \ 8387EC3E 62D70DBC E1FC8E62 0FB66152 450D87FE EDFA930C\n  EE45A4C3 7EA84255\
+          \ 7440263E E2588120 E94E380A 5F1C72B0 88BD8231 BD8F727A\n  178EB40D FFF3706A\
+          \ 551738A1 474D5F5F B9DA3474 1B7A9D22 FA5340AB A005973D\n  02030100 01A35330\
+          \ 51301D06 03551D0E 04160414 42FF5A9D 1C218249 B4D00A17\n  AB96EE06 195E6759\
+          \ 301F0603 551D2304 18301680 1442FF5A 9D1C2182 49B4D00A\n  17AB96EE 06195E67\
+          \ 59300F06 03551D13 0101FF04 05300301 01FF300D 06092A86\n  4886F70D 01010D05\
+          \ 00038201 810048CE BCBEFF39 808EEAF7 B707FAD7 9E684B0D\n  80B54517 4C6B64CA\
+          \ FFD5D7B6 0A5A3F1D BD9A5B04 BB0D605A 34453BDA A5C2FC79\n  A48573A6 5DF54BE2\
+          \ CD42E30D 73DE18DC 8985FD8A 54613B38 072F483C 4AE508F7\n  0A44C823 DF3F1264\
+          \ 8D6357BE 98929E4C 25899026 D498C7EA AC52D339 8CA464B5\n  1ECD49AD D943B092\
+          \ A8DD1FF6 4BAECC87 4227DC23 54B20F24 FA5FD735 5BA421A6\n  13428C2A 8DEC703E\
+          \ 70B3E13D FB7FE6B7 FA930C85 9D8223F7 EE66AB17 43EE472A\n  8770956B DF1D1CC9\
+          \ 37330FCC 5AA68070 6872DEFB E64C3348 32CD3C72 DC460DB1\n  89C59C88 77C4338B\
+          \ 2EA914C6 48E0CCA0 1DCA7D3F 90054181 63461B54 2D605B67\n  14BA37E9 17EDA071\
+          \ 2C62F62C 353BEA08 CA33A8F2 4426C46B 0A256574 28483CCB\n  45C62CC9 1B8E1B74\
+          \ 38B9330E 8981898B A772B068 BE88162E D3E86725 049E5D3E\n  43CA7FAA 566CB292\
+          \ 06A0AB63 32E71C03 208F798E 3D018E68 52255C34 723A64AD\n  AD2D5C7B 3D203759\
+          \ E40105C5 4F04559D 3FEDC978 F783B8E5 66974985 C9B9DE3F\n  30F08DAE BFF4CF48\
+          \ 5A42A185 62F2\n  \tquit\n!\n!\nmemory free low-watermark processor 78653\n\
+          !\n!\nspanning-tree mode rapid-pvst\nspanning-tree loopguard default\nspanning-tree\
+          \ portfast default\nspanning-tree portfast bpduguard default\nspanning-tree\
+          \ extend system-id\nenable secret CHANGE_ME_ENABLE_SECRET\n\
+          !\nusername admin privilege 15 secret CHANGE_ME_ADMIN_SECRET\n\
+          !\nvlan internal allocation policy ascending\n!\n!\n!\n!\n!\n!\n!\ninterface\
+          \ Ethernet0/0\n switchport trunk encapsulation dot1q\n switchport trunk\
+          \ native vlan 998\n switchport trunk allowed vlan 10,20,30,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n!\ninterface Ethernet0/1\n switchport\
+          \ trunk encapsulation dot1q\n switchport trunk native vlan 998\n switchport\
+          \ trunk allowed vlan 10,20,30,99\n switchport mode trunk\n switchport nonegotiate\n\
+          !\ninterface Ethernet0/2\n switchport access vlan 20\n switchport mode access\n\
+          !\ninterface Ethernet0/3\n switchport access vlan 99\n switchport mode access\n\
+          !\ninterface Vlan1\n no ip address\n shutdown\n!\ninterface Vlan99\n description\
+          \ MANAGEMENT_SVI\n ip address 10.10.99.5 255.255.255.0\n!\nip default-gateway\
+          \ 10.10.99.1\nip forward-protocol nd\nip forward-protocol udp\nip forward-protocol\
+          \ udp tftp\n!\n!\nip ftp passive\nip telnet tos C0\nip telnet comport enable\n\
+          ip telnet comport flow level 16\nip telnet comport receive window 4128\n\
+          ip telnet comport disconnect delay 0\nno ip http server\nip http secure-server\n\
+          ip tftp arp-glean\nip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh\
+          \ stricthostkeycheck accept-new\n!\nip rcmd domain-lookup\nno logging btrace\n\
+          !\n!\n!\ncontrol-plane\n!\n!\nbanner motd ^C\nAuthrozied users only.\nUnauthorized\
+          \ access is prohibited.\n^C\n!\nline con 0\n exec-timeout 0 0\n logging\
+          \ synchronous\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n login local\n\
+          \ transport input ssh\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: access2
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: INTERNET
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -280
+    y: -440
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-user
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: 1
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: alpine-base-3-24-4-alpine-0
+    label: pc-user
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 128
+    tags: []
+    x: -560
+    y: -80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-guest
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: pc-guest
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -560
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname svc1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: svc1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-admin
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: null
+    label: pc-admin
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname ISP
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n10
+    image_definition: null
+    label: ISP
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -480
+    y: -320
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i1
+        label: eth1
+        mac_address: null
+        type: physical
+        slot: 1
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-user
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: 1
+    data_volume: null
+    hide_links: false
+    id: n11
+    image_definition: alpine-base-3-24-4-alpine-0
+    label: pc-user_0
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 128
+    tags: []
+    x: -640
+    y: -80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-user
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: 1
+    data_volume: null
+    hide_links: false
+    id: n12
+    image_definition: alpine-base-3-24-4-alpine-0
+    label: pc-user_1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 128
+    tags: []
+    x: -720
+    y: -80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname pc-user
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=CHANGE_ME_LINUX_PASSWORD
+    cpu_limit: null
+    cpus: 1
+    data_volume: null
+    hide_links: false
+    id: n13
+    image_definition: alpine-base-3-24-4-alpine-0
+    label: pc-user_2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: 128
+    tags: []
+    x: -800
+    y: -80
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n8
+    n2: n4
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: svc1-eth0<->access2-Ethernet0/2
+  - id: l1
+    n1: n9
+    n2: n4
+    i1: i0
+    i2: i4
+    conditioning: {}
+    label: pc-admin-eth0<->access2-Ethernet0/3
+  - id: l2
+    n1: n3
+    n2: n0
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: access1-Ethernet0/0<->core1-Ethernet0/0
+  - id: l3
+    n1: n0
+    n2: n4
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: core1-Ethernet0/1<->access2-Ethernet0/0
+  - id: l4
+    n1: n1
+    n2: n3
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: core2-Ethernet0/0<->access1-Ethernet0/1
+  - id: l5
+    n1: n1
+    n2: n4
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: core2-Ethernet0/1<->access2-Ethernet0/1
+  - id: l6
+    n1: n0
+    n2: n1
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: core1-Ethernet0/2<->core2-Ethernet0/2
+  - id: l7
+    n1: n0
+    n2: n2
+    i1: i4
+    i2: i1
+    conditioning: {}
+    label: core1-Ethernet0/3<->edge-Ethernet0/0
+  - id: l8
+    n1: n1
+    n2: n2
+    i1: i4
+    i2: i2
+    conditioning: {}
+    label: core2-Ethernet0/3<->edge-Ethernet0/1
+  - id: l9
+    n1: n2
+    n2: n10
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: edge-Ethernet0/2<->ISP-eth0
+  - id: l10
+    n1: n10
+    n2: n5
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: ISP-eth1<->INTERNET-port
+  - id: l11
+    n1: n3
+    n2: n6
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: access1-Ethernet0/2<->pc-user-eth0
+  - id: l12
+    n1: n3
+    n2: n7
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: access1-Ethernet0/3<->pc-guest-eth0
+  - id: l13
+    n1: n1
+    n2: n0
+    i1: i5
+    i2: i5
+    conditioning: {}
+    label: core2-Ethernet1/0<->core1-Ethernet1/0
+lab:
+  description: ''
+  notes: ''
+  title: Campus-Network-CML
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2

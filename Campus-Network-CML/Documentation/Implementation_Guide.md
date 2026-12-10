@@ -38,25 +38,30 @@
 
 ## 3. Layer 3 Configuration
 
-- [ ] Core SVI 및 Inter-VLAN Routing
-- [ ] Core ↔ Edge L3 링크
-- [ ] Loopback 구성
-- [ ] Access Switch 관리 SVI
+- [x] Core SVI 및 Inter-VLAN Routing
+- [x] Core ↔ Edge L3 링크
+- [x] Loopback 구성
+- [x] Access Switch 관리 SVI
 
 ## 4. Gateway Redundancy
 
-- [ ] VLAN별 HSRP 그룹 (VIP .1)
-- [ ] Active / Standby Priority (110 / 100)
-- [ ] Preemption
-- [ ] Uplink Tracking 지원 확인 및 구성
+- [x] VLAN별 HSRP 그룹 (VIP .1)
+- [x] Active / Standby Priority (110 / 100)
+- [x] Preemption
+- [ ] Uplink Tracking 지원 확인 및 구성 -> IOL object track 미지원으로 uplink 장애 대응은 ospf cost와 bfd 로 대응하기로 변경
 - [ ] HSRP Failover 검증
 
 ## 5. Dynamic Routing
 
-- [ ] OSPF Area 0
-- [ ] Point-to-point 링크
-- [ ] Passive Interface
-- [ ] Edge Default Route 전파
+- [x] OSPF Area 0
+- [x] Point-to-point 링크
+- [x] Passive Interface
+- [x] Edge Default Route 전파
+- [x] BFD Support Verification
+- [x] BFD and OSPF Integration on Routed Interfaces
+- [ ] BFD and OSPF Integration on Transit SVI
+- [ ] BFD Failure Detection Test
+- [ ] OSPF Reconvergence Time Measurement
 - [ ] OSPF Neighbor 및 Routing Table 검증
 
 ## 6. Network Services
