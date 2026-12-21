@@ -59,25 +59,25 @@
 - [x] Edge Default Route 전파
 - [x] BFD Support Verification
 - [x] BFD and OSPF Integration on Routed Interfaces
-- [ ] BFD and OSPF Integration on Transit SVI
+- [x] BFD and OSPF Integration on Transit SVI
 - [ ] BFD Failure Detection Test
 - [ ] OSPF Reconvergence Time Measurement
 - [ ] OSPF Neighbor 및 Routing Table 검증
 
 ## 6. Network Services
 
-- [ ] dnsmasq DHCP Server
-- [ ] VLAN 10, 30 DHCP Pool
-- [ ] DHCP Relay
-- [ ] DHCP 주소 할당 검증
+- [x] dnsmasq DHCP Server
+- [x] VLAN 10, 30 DHCP Pool
+- [x] DHCP Relay
+- [x] DHCP 주소 할당 검증
 
 ## 7. Internet Connectivity
 
-- [ ] Edge ↔ ISP WAN 링크
-- [ ] ISP Loopback 및 Edge Default Route
-- [ ] NAT Inside / Outside
-- [ ] NAT Overload
-- [ ] PAT 변환 검증
+- [x] Edge ↔ ISP WAN 링크
+- [x] ISP Loopback 및 Edge Default Route
+- [x] NAT Inside / Outside
+- [x] NAT Overload
+- [x] PAT 변환 검증
 
 ## 8. Security Configuration
 

@@ -62,10 +62,110 @@ interface Vlan100
 동일한 장비 및 IOS 버전에서도 인터페이스 유형에 따라 지원되는 기능과 파라미터의 범위가 달라질 수 있다.
 실제 장비의 CLI 및 Operational State를 확인하는 과정이 필요하다.
 
-## Issue Log Template
+---
 
-- Problem:
-- Root Cause:
-- Solution:
-- Verification:
-- Lessons Learned:
+### DHCP Server IPv4 Address Loss on Alpine Linux
+
+#### Issue
+
+VLAN 10(USERS)과 VLAN 30(GUEST)의 클라이언트에서 DHCP Discover를 반복적으로 전송했으나 IP 주소를 할당받지 못했다.
+
+#### Troubleshooting
+
+**1. DHCP Server 상태 확인**
+
+dnsmasq 설정 문법, 서비스 실행 상태 및 UDP 67번 포트 바인딩을 확인하였다.
+
+```bash
+dnsmasq --test
+rc-service dnsmasq status
+netstat -ulnp | grep ':67'
+```
+
+모두 정상적으로 확인되었다.
+
+**2. Packet Capture**
+
+DHCP Relay 동작 여부를 확인하기 위해 svc1에서 패킷을 캡처하였다.
+
+```bash
+tcpdump -ni eth0 -vvv 'udp port 67 or udp port 68'
+```
+
+| Client | giaddr | Destination | Message Type |
+|---|---|---|---|
+| pc-user | 10.10.10.2 | 10.10.20.10 | Discover |
+| pc-guest | 10.10.30.2 | 10.10.20.10 | Discover |
+
+두 VLAN에서 발생한 DHCP Discover가 Core1의 DHCP Relay를 통해 서버까지 전달되는 것을 확인하였다. 그러나 DHCP Offer는 관찰되지 않았다.
+
+**3. DHCP Server Log 확인**
+
+```bash
+grep dnsmasq /var/log/messages | tail -30
+```
+
+DHCP Pool은 정상적으로 로드되었으나 `log-dhcp`가 활성화된 상태에서도 DHCP 요청 처리 기록이 존재하지 않았다.
+
+이에 따라 패킷 수신 이후 서버 내부의 네트워크 처리 과정에 문제가 있을 가능성을 검토하였다.
+
+**4. Network Interface 및 Routing Table 확인**
+
+```bash
+ip -br addr
+ip route
+ping -c 3 10.10.10.2
+ping -c 3 10.10.30.2
+```
+
+확인 결과 eth0는 UP 상태였으나 IPv4 주소가 존재하지 않았으며, IPv4 Routing Table 또한 비어 있었다.
+
+```text
+eth0    UP    fe80::5054:ff:fe04:3fd0/64
+
+ping: sendto: Network unreachable
+```
+
+#### Root Cause
+
+초기 네트워크 설정에서 DHCP 방식과 Static IPv4 설정이 혼재되어 있었다.
+
+```ini
+iface eth0 inet dhcp
+    address 10.10.20.10/24
+    gateway 10.10.20.1
+```
+
+불필요한 DHCP Client(udhcpc)를 종료하는 과정에서 기존 IPv4 주소와 Default Route가 제거된 것으로 추정된다.
+
+이후 eth0에서 DHCP Discover 패킷은 캡처되었으나 목적지 IPv4 주소가 서버에 존재하지 않아 dnsmasq에서 정상적으로 요청을 처리할 수 없었다.
+
+#### Resolution
+
+`/etc/network/interfaces`에서 IPv4 주소 할당 방식을 Static으로 통일하였다.
+
+```ini
+auto eth0
+iface eth0 inet static
+    address 10.10.20.10/24
+    gateway 10.10.20.1
+```
+
+네트워크 및 DHCP 서비스를 재시작하였다.
+
+```bash
+rc-service networking restart
+rc-service dnsmasq restart
+```
+
+#### Verification
+
+- DHCP Client IP 주소 할당 성공
+- DHCP DORA 과정 및 이중 Relay 동작은 최종 검증 단계에서 Wireshark를 통해 추가 확인 예정
+
+#### Lesson Learned
+
+- Static IP를 사용하는 서버에서는 DHCP Client와의 설정 충돌 여부를 확인해야 한다.
+- 인터페이스의 UP 상태만으로 정상적인 L3 통신을 보장할 수 없다.
+- tcpdump에서 패킷이 관찰되더라도 해당 패킷이 애플리케이션까지 전달되었다고 단정할 수 없다.
+- 장애 분석 시 패킷 캡처, 애플리케이션 로그, 인터페이스 주소 및 라우팅 테이블을 교차 검증하여 장애 범위를 단계적으로 좁히는 것이 중요하다.
