@@ -84,7 +84,7 @@
 - [x] SSH-MGMT VTY ACL
 - [x] GUEST-ISOLATION ACL (RACL 지원 우선 확인)
 - [x] 관리 VLAN 분리
-- [ ] 불필요한 서비스 비활성화
+- [x] 불필요한 서비스 비활성화
 - [x] DHCP Snooping 지원 확인 및 구성
 - [ ] Dynamic ARP Inspection 지원 확인 및 구성
 - [ ] IP Source Guard 지원 확인 및 구성

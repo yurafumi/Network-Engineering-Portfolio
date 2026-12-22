@@ -1,0 +1,1655 @@
+annotations: []
+smart_annotations: []
+nodes:
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      !
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname core1
+      username labadmin privilege 15 secret 0 CML-Training-Only-26
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip audit notify log
+      ip audit po max-events 100
+      no ip domain lookup
+      ip domain name campus.lab
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree loopguard default
+      spanning-tree portfast bpduguard default
+      spanning-tree extend system-id
+      spanning-tree vlan 10,20,30,99 priority 24576
+      !
+      !
+      vlan internal allocation policy ascending
+      !
+      vlan 10,20,30,99,100,998,999
+       exit
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Loopback0
+       ip address 10.255.10.1 255.255.255.255
+       ip ospf 1 area 0
+      !
+      interface Port-channel1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+      !
+      interface Ethernet0/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       spanning-tree guard root
+      !
+      interface Ethernet0/1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       spanning-tree guard root
+      !
+      interface Ethernet0/2
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+       channel-protocol lacp
+       channel-group 1 mode active
+      !
+      interface Ethernet0/3
+       description TO_EDGE
+       no switchport
+       ip address 10.10.255.0 255.255.255.254
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 300 min_rx 300 multiplier 3
+      !
+      interface Ethernet1/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+       channel-protocol lacp
+       channel-group 1 mode active
+      !
+      interface Ethernet1/1
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Ethernet1/2
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Ethernet1/3
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Vlan1
+       no ip address
+       shutdown
+      !
+      interface Vlan10
+       ip address 10.10.10.2 255.255.255.0
+       ip helper-address 10.10.20.10
+       standby version 2
+       standby 10 ip 10.10.10.1
+       standby 10 priority 110
+       standby 10 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan20
+       ip address 10.10.20.2 255.255.255.0
+       standby version 2
+       standby 20 ip 10.10.20.1
+       standby 20 priority 110
+       standby 20 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan30
+       ip address 10.10.30.2 255.255.255.0
+       ip helper-address 10.10.20.10
+       ip access-group GUEST-ISOLATION in
+       standby version 2
+       standby 30 ip 10.10.30.1
+       standby 30 priority 110
+       standby 30 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan99
+       ip address 10.10.99.2 255.255.255.0
+       standby version 2
+       standby 99 ip 10.10.99.1
+       standby 99 priority 110
+       standby 99 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan100
+       description CORE_TRANSIT
+       ip address 10.10.255.4 255.255.255.254
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 1000 min_rx 1000 multiplier 3
+      !
+      router ospf 1
+       router-id 10.255.10.1
+       passive-interface default
+       no passive-interface Ethernet0/3
+       no passive-interface Vlan100
+      !
+      no ip forward-protocol nd
+      ip forward-protocol udp
+      no ip forward-protocol udp tftp
+      no ip forward-protocol udp domain
+      no ip forward-protocol udp time
+      no ip forward-protocol udp netbios-ns
+      no ip forward-protocol udp netbios-dgm
+      no ip forward-protocol udp tacacs
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      no ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip access-list standard SSH-MGMT
+       10 permit 10.10.99.0 0.0.0.255
+       20 deny any
+      !
+      ip access-list extended GUEST-ISOLATION
+       10 permit udp any eq bootpc host 255.255.255.255 eq bootps
+       20 permit udp 10.10.30.0 0.0.0.255 eq bootpc host 10.10.20.10 eq bootps
+       30 deny ip 10.10.30.0 0.0.0.255 10.0.0.0 0.255.255.255
+       40 permit ip 10.10.30.0 0.0.0.255 any
+       50 deny ip any any
+      ip access-list extended SSH-MGMT-EXT
+       10 permit tcp host 10.10.99.10 host 10.10.99.2 eq 22
+       20 deny ip any any
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      banner motd #
+      Authorized users only.
+      Unauthorized access is prohibited.
+      #
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+      line aux 0
+      line vty 0 4
+       access-class SSH-MGMT-EXT in
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n0
+  image_definition: null
+  label: core1
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -360
+  y: -200
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Ethernet1/0
+    mac_address: null
+    type: physical
+    slot: 4
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      !
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname core2
+      username labadmin privilege 15 secret 0 CML-Training-Only-26
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip audit notify log
+      ip audit po max-events 100
+      ip domain name campus.lab
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree loopguard default
+      spanning-tree portfast bpduguard default
+      spanning-tree extend system-id
+      spanning-tree vlan 10,20,30,99 priority 28672
+      !
+      !
+      vlan internal allocation policy ascending
+      !
+      vlan 10,20,30,99,100,998,999
+       exit
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Loopback0
+       ip address 10.255.10.2 255.255.255.255
+       ip ospf 1 area 0
+      !
+      interface Port-channel1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+      !
+      interface Ethernet0/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       spanning-tree guard root
+      !
+      interface Ethernet0/1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       spanning-tree guard root
+      !
+      interface Ethernet0/2
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+       channel-protocol lacp
+       channel-group 1 mode active
+      !
+      interface Ethernet0/3
+       description TO_EDGE
+       no switchport
+       ip address 10.10.255.2 255.255.255.254
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 300 min_rx 300 multiplier 3
+      !
+      interface Ethernet1/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99,100
+       switchport mode trunk
+       switchport nonegotiate
+       channel-protocol lacp
+       channel-group 1 mode active
+      !
+      interface Ethernet1/1
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Ethernet1/2
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Ethernet1/3
+       description UNUSED_PORT
+       switchport access vlan 999
+       switchport mode access
+       switchport nonegotiate
+       shutdown
+      !
+      interface Vlan1
+       no ip address
+       shutdown
+      !
+      interface Vlan10
+       ip address 10.10.10.3 255.255.255.0
+       ip helper-address 10.10.20.10
+       standby version 2
+       standby 10 ip 10.10.10.1
+       standby 10 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan20
+       ip address 10.10.20.3 255.255.255.0
+       standby version 2
+       standby 20 ip 10.10.20.1
+       standby 20 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan30
+       ip address 10.10.30.3 255.255.255.0
+       ip helper-address 10.10.20.10
+       ip access-group GUEST-ISOLATION in
+       standby version 2
+       standby 30 ip 10.10.30.1
+       standby 30 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan99
+       ip address 10.10.99.3 255.255.255.0
+       standby version 2
+       standby 99 ip 10.10.99.1
+       standby 99 preempt
+       ip ospf 1 area 0
+      !
+      interface Vlan100
+       description CORE_TRANSIT
+       ip address 10.10.255.5 255.255.255.254
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 1000 min_rx 1000 multiplier 3
+      !
+      router ospf 1
+       router-id 10.255.10.2
+       passive-interface default
+       no passive-interface Ethernet0/3
+       no passive-interface Vlan100
+      !
+      no ip forward-protocol nd
+      ip forward-protocol udp
+      no ip forward-protocol udp tftp
+      no ip forward-protocol udp domain
+      no ip forward-protocol udp time
+      no ip forward-protocol udp netbios-ns
+      no ip forward-protocol udp netbios-dgm
+      no ip forward-protocol udp tacacs
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      no ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip access-list standard SSH-MGMT
+       10 permit 10.10.99.0 0.0.0.255
+       20 deny any
+      !
+      ip access-list extended GUEST-ISOLATION
+       10 permit udp any eq bootpc host 255.255.255.255 eq bootps
+       20 permit udp 10.10.30.0 0.0.0.255 eq bootpc host 10.10.20.10 eq bootps
+       30 deny ip 10.10.30.0 0.0.0.255 10.0.0.0 0.255.255.255
+       40 permit ip 10.10.30.0 0.0.0.255 any
+       50 deny ip any any
+      ip access-list extended SSH-MGMT-EXT
+       10 permit tcp host 10.10.99.10 host 10.10.99.3 eq 22
+       20 deny ip any any
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      banner motd #
+      Authorized users only.
+      Unauthorized access is prohibited.
+      #
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+      line aux 0
+      line vty 0 4
+       access-class SSH-MGMT-EXT in
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n1
+  image_definition: null
+  label: core2
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -200
+  y: -200
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+  - id: i5
+    label: Ethernet1/0
+    mac_address: null
+    type: physical
+    slot: 4
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      !
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname edge
+      username labadmin privilege 15 secret 0 CML-Training-Only-26
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip domain name campus.lab
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 79351
+      !
+      !
+      spanning-tree mode rapid-pvst
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Loopback0
+       ip address 10.255.10.3 255.255.255.255
+       ip ospf 1 area 0
+      !
+      interface Ethernet0/0
+       ip address 10.10.255.1 255.255.255.254
+       ip nat inside
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 300 min_rx 300 multiplier 3
+      !
+      interface Ethernet0/1
+       ip address 10.10.255.3 255.255.255.254
+       ip nat inside
+       ip ospf network point-to-point
+       ip ospf bfd
+       ip ospf 1 area 0
+       bfd interval 300 min_rx 300 multiplier 3
+      !
+      interface Ethernet0/2
+       description TO_ISP
+       ip address 203.0.113.1 255.255.255.254
+       ip nat outside
+      !
+      interface Ethernet0/3
+       no ip address
+       shutdown
+      !
+      router ospf 1
+       router-id 10.255.10.3
+       passive-interface Loopback0
+       default-information originate
+      !
+      no ip forward-protocol nd
+      ip forward-protocol udp
+      no ip forward-protocol udp tftp
+      no ip forward-protocol udp domain
+      no ip forward-protocol udp time
+      no ip forward-protocol udp netbios-ns
+      no ip forward-protocol udp netbios-dgm
+      no ip forward-protocol udp tacacs
+      !
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      !
+      ip ftp passive
+      no ip http server
+      no ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip nat inside source list NAT-INSIDE interface Ethernet0/2 overload
+      ip route 0.0.0.0 0.0.0.0 203.0.113.0
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip access-list standard NAT-INSIDE
+       10 permit 10.10.10.0 0.0.0.255
+       20 permit 10.10.30.0 0.0.0.255
+      !
+      ip access-list extended SSH-MGMT-EXT
+       10 permit tcp host 10.10.99.10 host 10.255.10.3 eq 22
+       20 deny ip any any
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      banner motd #
+      Authorized users only.
+      Unauthorized access is prohibited.
+      #
+      !
+      line con 0
+       exec-timeout 0 0
+       activation-character 13
+       logging synchronous
+      line aux 0
+       activation-character 13
+      line vty 0 4
+       access-class SSH-MGMT-EXT in
+       exec-timeout 0 0
+       no activation-character
+       login local
+       transport input ssh
+      !
+      !
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n2
+  image_definition: null
+  label: edge
+  node_definition: iol-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -280
+  y: -320
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      !
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname access1
+      username labadmin privilege 15 secret 0 CML-Training-Only-26
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip dhcp snooping vlan 10,30
+      no ip dhcp snooping information option
+      ip dhcp snooping
+      ip audit notify log
+      ip audit po max-events 100
+      no ip domain lookup
+      ip domain name campus.lab
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree loopguard default
+      spanning-tree portfast default
+      spanning-tree portfast bpduguard default
+      spanning-tree extend system-id
+      !
+      !
+      vlan internal allocation policy ascending
+      !
+      vlan 10,20,30,99,998,999
+       exit
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       ip dhcp snooping trust
+      !
+      interface Ethernet0/1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       ip dhcp snooping trust
+      !
+      interface Ethernet0/2
+       switchport access vlan 10
+       switchport mode access
+       no cdp enable
+       no lldp transmit
+       no lldp receive
+       ip dhcp snooping limit rate 15
+      !
+      interface Ethernet0/3
+       switchport access vlan 30
+       switchport mode access
+       no cdp enable
+       no lldp transmit
+       no lldp receive
+       ip dhcp snooping limit rate 15
+      !
+      interface Vlan1
+       no ip address
+       shutdown
+      !
+      interface Vlan30
+       no ip address
+       shutdown
+      !
+      interface Vlan99
+       description MANAGEMENT_SVI
+       ip address 10.10.99.4 255.255.255.0
+      !
+      ip default-gateway 10.10.99.1
+      no ip forward-protocol nd
+      ip forward-protocol udp
+      no ip forward-protocol udp tftp
+      no ip forward-protocol udp domain
+      no ip forward-protocol udp time
+      no ip forward-protocol udp netbios-ns
+      no ip forward-protocol udp netbios-dgm
+      no ip forward-protocol udp tacacs
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      no ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip access-list extended SSH-MGMT-EXT
+       10 permit tcp host 10.10.99.10 host 10.10.99.4 eq 22
+       20 deny ip any any
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      banner motd #
+      Authorized users only.
+      Unauthorized access is prohibited.
+      #
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+      line aux 0
+      line vty 0 4
+       access-class SSH-MGMT-EXT in
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n3
+  image_definition: null
+  label: access1
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -360
+  y: -40
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: |
+      !
+      !
+      version 26.2
+      service timestamps debug datetime msec year
+      service timestamps log datetime msec year
+      !
+      hostname access2
+      username labadmin privilege 15 secret 0 CML-Training-Only-26
+      !
+      boot-start-marker
+      boot-end-marker
+      !
+      !
+      no logging console
+      no aaa new-model
+      !
+      !
+      !
+      !
+      ip cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      ip dhcp snooping vlan 10,30
+      no ip dhcp snooping information option
+      ip dhcp snooping
+      ip audit notify log
+      ip audit po max-events 100
+      ip domain name campus.lab
+      login on-success log
+      no ipv6 cef
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      memory free low-watermark processor 78653
+      !
+      !
+      spanning-tree mode rapid-pvst
+      spanning-tree loopguard default
+      spanning-tree portfast default
+      spanning-tree portfast bpduguard default
+      spanning-tree extend system-id
+      !
+      !
+      vlan internal allocation policy ascending
+      !
+      vlan 10,20,30,99,998,999
+       exit
+      !
+      !
+      !
+      !
+      !
+      !
+      !
+      interface Ethernet0/0
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       ip dhcp snooping trust
+      !
+      interface Ethernet0/1
+       switchport trunk encapsulation dot1q
+       switchport trunk native vlan 998
+       switchport trunk allowed vlan 10,20,30,99
+       switchport mode trunk
+       switchport nonegotiate
+       ip dhcp snooping trust
+      !
+      interface Ethernet0/2
+       switchport access vlan 20
+       switchport mode access
+       ip dhcp snooping limit rate 15
+      !
+      interface Ethernet0/3
+       switchport access vlan 99
+       switchport mode access
+       ip dhcp snooping limit rate 15
+      !
+      interface Vlan1
+       no ip address
+       shutdown
+      !
+      interface Vlan30
+       no ip address
+       shutdown
+      !
+      interface Vlan99
+       description MANAGEMENT_SVI
+       ip address 10.10.99.5 255.255.255.0
+      !
+      ip default-gateway 10.10.99.1
+      no ip forward-protocol nd
+      ip forward-protocol udp
+      no ip forward-protocol udp tftp
+      no ip forward-protocol udp domain
+      no ip forward-protocol udp time
+      no ip forward-protocol udp netbios-ns
+      no ip forward-protocol udp netbios-dgm
+      no ip forward-protocol udp tacacs
+      !
+      !
+      ip ftp passive
+      ip telnet tos C0
+      ip telnet comport enable
+      ip telnet comport flow level 16
+      ip telnet comport receive window 4128
+      ip telnet comport disconnect delay 0
+      no ip http server
+      no ip http secure-server
+      ip tftp arp-glean
+      ip tftp blocksize 512
+      ip ssh bulk-mode 131072
+      ip ssh stricthostkeycheck accept-new
+      !
+      ip access-list extended SSH-MGMT-EXT
+       10 permit tcp host 10.10.99.10 host 10.10.99.5 eq 22
+       20 deny ip any any
+      ip rcmd domain-lookup
+      no logging btrace
+      !
+      !
+      !
+      control-plane
+      !
+      !
+      banner motd #
+      Authorized users only.
+      Unauthorized access is prohibited.
+      #
+      !
+      line con 0
+       exec-timeout 0 0
+       logging synchronous
+      line aux 0
+      line vty 0 4
+       access-class SSH-MGMT-EXT in
+       exec-timeout 0 0
+       login local
+       transport input ssh
+      !
+      !
+      end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n4
+  image_definition: null
+  label: access2
+  node_definition: ioll2-xe
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -200
+  y: -40
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: Ethernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: Ethernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: Ethernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: Ethernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration: []
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n5
+  image_definition: null
+  label: INTERNET
+  node_definition: external_connector
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -280
+  y: -440
+  interfaces:
+  - id: i0
+    label: port
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: |
+      hostname pc-user
+      USERNAME=labadmin
+      PASSWORD=CML-Training-Only-26
+      (
+          set -e
+          mkdir -p /etc/network
+          ifdown eth0 2>/dev/null || :
+      cat > /etc/network/interfaces <<'CML_FILE_END'
+      auto lo
+      iface lo inet loopback
+      iface lo inet6 loopback
+
+      auto eth0
+      iface eth0 inet dhcp
+      iface eth0 inet6 auto
+      CML_FILE_END
+          rc-update add networking boot
+          # DHCP can start before STP, HSRP or the relay is ready.
+          ifup eth0 || echo "Check DHCP after the campus converges"
+      ) >/var/log/campus-init.log 2>&1 || echo "Check /var/log/campus-init.log" >&2
+  cpu_limit: null
+  cpus: 1
+  data_volume: null
+  hide_links: false
+  id: n6
+  image_definition: alpine-base-3-24-4-alpine-0
+  label: pc-user
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: 128
+  tags: []
+  x: -560
+  y: -80
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: |
+      hostname pc-guest
+      USERNAME=labadmin
+      PASSWORD=CML-Training-Only-26
+      (
+          set -e
+          mkdir -p /etc/network
+          ifdown eth0 2>/dev/null || :
+      cat > /etc/network/interfaces <<'CML_FILE_END'
+      auto lo
+      iface lo inet loopback
+      iface lo inet6 loopback
+
+      auto eth0
+      iface eth0 inet dhcp
+      iface eth0 inet6 auto
+      CML_FILE_END
+          rc-update add networking boot
+          # DHCP can start before STP, HSRP or the relay is ready.
+          ifup eth0 || echo "Check DHCP after the campus converges"
+      ) >/var/log/campus-init.log 2>&1 || echo "Check /var/log/campus-init.log" >&2
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n7
+  image_definition: null
+  label: pc-guest
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -560
+  y: 0
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: |
+      hostname svc1
+      USERNAME=labadmin
+      PASSWORD=CML-Training-Only-26
+      (
+          set -e
+          mkdir -p /etc/network
+          ifdown eth0 2>/dev/null || :
+      cat > /etc/network/interfaces <<'CML_FILE_END'
+      auto lo
+      iface lo inet loopback
+      iface lo inet6 loopback
+
+      auto eth0
+      iface eth0 inet static
+              address 10.10.20.10/24
+              gateway 10.10.20.1
+      iface eth0 inet6 auto
+      CML_FILE_END
+          rc-update add networking boot
+          ifup eth0
+          mkdir -p /etc/dnsmasq.d
+      cat > /etc/dnsmasq.conf <<'CML_FILE_END'
+      local-service
+      conf-dir=/etc/dnsmasq.d/,*.conf
+      CML_FILE_END
+      cat > /etc/dnsmasq.d/campus-dhcp.conf <<'CML_FILE_END'
+      # DHCP Only
+      port=0
+      interface=eth0
+      log-dhcp
+
+      # VLAN 10 - USERS
+      dhcp-range=set:users,10.10.10.100,10.10.10.199,255.255.255.0,24h
+      dhcp-option=tag:users,option:router,10.10.10.1
+
+      # VLAN 30 - GUEST
+      dhcp-range=set:guest,10.10.30.100,10.10.30.199,255.255.255.0,4h
+      dhcp-option=tag:guest,option:router,10.10.30.1
+
+      # Disable DNS advertisement
+      dhcp-option=option:dns-server
+      CML_FILE_END
+          command -v dnsmasq >/dev/null || { echo "Missing dnsmasq package"; exit 1; }
+          dnsmasq --test
+          rc-update add dnsmasq default
+          rc-service dnsmasq restart
+      ) >/var/log/campus-init.log 2>&1 || echo "Check /var/log/campus-init.log" >&2
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n8
+  image_definition: null
+  label: svc1
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: 0
+  y: -80
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: |
+      hostname pc-admin
+      USERNAME=labadmin
+      PASSWORD=CML-Training-Only-26
+      (
+          set -e
+          mkdir -p /etc/network
+          ifdown eth0 2>/dev/null || :
+      cat > /etc/network/interfaces <<'CML_FILE_END'
+      auto lo
+      iface lo inet loopback
+      iface lo inet6 loopback
+
+      auto eth0
+      iface eth0 inet static
+              address 10.10.99.10/24
+              gateway 10.10.99.1
+      iface eth0 inet6 auto
+      CML_FILE_END
+          rc-update add networking boot
+          ifup eth0
+      ) >/var/log/campus-init.log 2>&1 || echo "Check /var/log/campus-init.log" >&2
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n9
+  image_definition: null
+  label: pc-admin
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: 0
+  y: 0
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: |
+      hostname ISP
+      USERNAME=labadmin
+      PASSWORD=CML-Training-Only-26
+      (
+          set -e
+          mkdir -p /etc/network
+          ifdown eth0 2>/dev/null || :
+      cat > /etc/network/interfaces <<'CML_FILE_END'
+      auto lo
+      iface lo inet loopback
+              up ip addr replace 192.0.2.1/32 dev lo
+      iface lo inet6 loopback
+
+      auto eth0
+      iface eth0 inet static
+              address 203.0.113.0
+              netmask 255.255.255.254
+      iface eth0 inet6 auto
+      CML_FILE_END
+          rc-update add networking boot
+          ip link set eth1 down
+          sysctl -w net.ipv4.ip_forward=0
+          ip addr replace 192.0.2.1/32 dev lo
+          ifup eth0
+      ) >/var/log/campus-init.log 2>&1 || echo "Check /var/log/campus-init.log" >&2
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n10
+  image_definition: null
+  label: ISP
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -480
+  y: -320
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i1
+    label: eth1
+    mac_address: null
+    type: physical
+    slot: 1
+links:
+- id: l0
+  n1: n8
+  n2: n4
+  i1: i0
+  i2: i3
+  conditioning: {}
+  label: svc1-eth0<->access2-Ethernet0/2
+- id: l1
+  n1: n9
+  n2: n4
+  i1: i0
+  i2: i4
+  conditioning: {}
+  label: pc-admin-eth0<->access2-Ethernet0/3
+- id: l2
+  n1: n3
+  n2: n0
+  i1: i1
+  i2: i1
+  conditioning: {}
+  label: access1-Ethernet0/0<->core1-Ethernet0/0
+- id: l3
+  n1: n0
+  n2: n4
+  i1: i2
+  i2: i1
+  conditioning: {}
+  label: core1-Ethernet0/1<->access2-Ethernet0/0
+- id: l4
+  n1: n1
+  n2: n3
+  i1: i1
+  i2: i2
+  conditioning: {}
+  label: core2-Ethernet0/0<->access1-Ethernet0/1
+- id: l5
+  n1: n1
+  n2: n4
+  i1: i2
+  i2: i2
+  conditioning: {}
+  label: core2-Ethernet0/1<->access2-Ethernet0/1
+- id: l6
+  n1: n0
+  n2: n1
+  i1: i3
+  i2: i3
+  conditioning: {}
+  label: core1-Ethernet0/2<->core2-Ethernet0/2
+- id: l7
+  n1: n0
+  n2: n2
+  i1: i4
+  i2: i1
+  conditioning: {}
+  label: core1-Ethernet0/3<->edge-Ethernet0/0
+- id: l8
+  n1: n1
+  n2: n2
+  i1: i4
+  i2: i2
+  conditioning: {}
+  label: core2-Ethernet0/3<->edge-Ethernet0/1
+- id: l9
+  n1: n2
+  n2: n10
+  i1: i3
+  i2: i0
+  conditioning: {}
+  label: edge-Ethernet0/2<->ISP-eth0
+- id: l10
+  n1: n10
+  n2: n5
+  i1: i1
+  i2: i0
+  conditioning: {}
+  label: ISP-eth1<->INTERNET-port
+- id: l11
+  n1: n3
+  n2: n6
+  i1: i3
+  i2: i0
+  conditioning: {}
+  label: access1-Ethernet0/2<->pc-user-eth0
+- id: l12
+  n1: n3
+  n2: n7
+  i1: i4
+  i2: i0
+  conditioning: {}
+  label: access1-Ethernet0/3<->pc-guest-eth0
+- id: l13
+  n1: n1
+  n2: n0
+  i1: i5
+  i2: i5
+  conditioning: {}
+  label: core2-Ethernet1/0<->core1-Ethernet1/0
+lab:
+  description: ''
+  notes: ''
+  title: Campus-Network-CML-Alpine
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2
