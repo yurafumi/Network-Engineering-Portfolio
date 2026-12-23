@@ -1,79 +1,87 @@
-# Enterprise Campus Network — Cisco CML
+# 기업 캠퍼스 네트워크 구축 — Cisco CML
 
-## Project Overview
+## 프로젝트 개요
 
-Cisco Modeling Labs(CML-Free)를 이용하여 구축하는 이중화 기업 캠퍼스 네트워크입니다.
+Cisco Modeling Labs(CML)를 활용하여 이중화된 기업 캠퍼스 네트워크를 구축하였다. VLAN을 통한 네트워크 분리, 게이트웨이와 업링크 이중화, 동적 라우팅, DHCP, PAT, 접근 제어를 구현하고 장비의 CLI 및 Wireshark를 통해 주요 기능을 검증하였다.
 
-기존 [Campus-Network-Containerlab](../Campus-Network-Containerlab/) 프로젝트와 동일한 요구사항을 Cisco 환경에서 재구현하여 벤더별 설정 방식 및 가상 플랫폼의 기능 차이를 비교합니다.
+기존 [Containerlab 프로젝트](../Campus-Network-Containerlab/)와 동일한 요구사항을 Cisco 환경에서 재구현하여 벤더별 설정 및 가상 실습 환경의 차이를 비교하였다.
 
-**Project Status: In Progress**
+- 구축 상태: 주요 기능 구축 및 검증 완료
+- 검증 기간: 2026-12-22 ~ 2026-12-23
+- 일부 보안 기능 및 정량적 장애 전환 검증은 미완료
 
-## Lab Environment
+## 네트워크 구성도
 
-| 항목 | 내용 |
-|---|---|
-| Platform | Cisco Modeling Labs Free |
-| Router (planned) | Cisco IOL |
-| Switch (planned) | Cisco IOL-L2 |
-| Linux nodes | Custom Alpine Linux 3.24.4 |
-| DHCP Server | dnsmasq |
-| Analysis | Wireshark, tcpdump |
+![캠퍼스 네트워크 구성도](Topology/Topology.png)
 
-### Alpine Image Optimization
+Collapsed Core 구조를 사용하여 Core와 Access 계층을 이중 연결하였다.
 
-- 기본 RAM 할당량: 512 MiB → 128 MiB (75% 감소)
-- 1 vCPU
-- 추가 패키지: iproute2, curl, bind-tools, dnsmasq
-- 커스텀 이미지 저장 및 부팅 확인
-- 최종 역할별 부하 및 메모리 사용량은 추후 검증
+## 실습 환경
 
-OS 이미지 자체는 레포지토리에 포함하지 않습니다.
+| 구분 | 구성 |
+| --- | --- |
+| 실습 플랫폼 | Cisco Modeling Labs Free |
+| 경계 라우터 | Cisco IOL |
+| Core / Access 스위치 | Cisco IOL-L2 |
+| 서버 및 단말 | Alpine Linux 3.24.4 |
+| DHCP 서버 | dnsmasq |
+| 패킷 분석 | Wireshark, tcpdump |
 
-## Network Topology
+## 주요 구축 내용
 
-Collapsed Core 구조를 기반으로 Core 및 Access 계층을 이중 연결합니다. 실제 토폴로지와 인터페이스 매핑은 [Topology/](Topology/)에 추가할 예정입니다.
+| 구분 | 적용 기술 |
+| --- | --- |
+| 네트워크 분리 | VLAN, 802.1Q Trunk |
+| L2 이중화 | Rapid PVST+, LACP EtherChannel |
+| L2 보호 | PortFast, BPDU Guard, Root Guard, Loop Guard |
+| 게이트웨이 이중화 | HSRPv2 |
+| 동적 라우팅 | OSPF, BFD |
+| 네트워크 서비스 | DHCP, DHCP Relay, PAT |
+| 접근 제어 | Guest Isolation ACL, 관리 단말 SSH 제한 |
 
-## Technologies
+## 설계 판단
 
-| Technology | Containerlab | Cisco CML |
-|---|---|---|
-| Edge | MikroTik CHR | Cisco IOL |
-| Core / Access | Arista cEOS | Cisco IOL-L2 |
+- **계층 구조:** 소규모 캠퍼스 환경에 적합한 Collapsed Core를 선택하여 라우팅과 게이트웨이 이중화 기능을 Core 계층에서 수행하도록 구성하였다.
+- **L2/L3 이중화:** 정상 상태에서 STP Root Bridge와 HSRP Active를 Core1으로 일치시켜 불필요한 코어 간 우회 경로를 줄였다.
+- **업링크 장애 대응:** Object Tracking의 실습 환경 제약으로 Core1의 Edge 방향 업링크 장애 시 OSPF와 BFD를 이용해 Core2 경유 경로로 전환하도록 설계하였다.
+- **망 분리:** 사용자, 서버, 게스트, 관리 네트워크를 VLAN으로 분리하고 접근 정책을 적용하였다.
+
+## 벤더별 구현 비교
+
+| 기술 | Containerlab | Cisco CML |
+| --- | --- | --- |
+| 경계 라우터 | MikroTik CHR | Cisco IOL |
+| 스위치 | Arista cEOS | Cisco IOL-L2 |
 | STP | MSTP | Rapid PVST+ |
-| Link Aggregation | LACP EtherChannel |
-| STP Protection | BPDU / Root Guard | BPDU / Root / Loop Guard |
-| FHRP | VRRP | HSRP |
-| Routing | OSPF | OSPF |
-| DHCP | dnsmasq / relay | dnsmasq / relay |
+| 게이트웨이 이중화 | VRRP | HSRP |
+| 라우팅 | OSPF | OSPF / BFD |
 | PAT | RouterOS src-nat | IOS NAT Overload |
-| SSH access | Management ACL | VTY Access-class |
-| Guest isolation | PACL | RACL 우선 검토 |
+| Guest 접근 제어 | 포트 ACL | SVI ACL |
 
-추가 검토 항목: DHCP Snooping, Dynamic ARP Inspection, uplink tracking. 세부 기능은 IOL/IOL-L2의 지원 범위와 실제 검증 결과에 따라 확정합니다.
+동일한 요구사항의 구현 방식 비교이며, 동일 조건에서의 정량적 성능 비교는 수행하지 않았다.
 
-## VLAN Design
+## 검증 결과 요약
 
-| VLAN | Name | Network | HSRP VIP (planned) |
-|---|---|---|---|
-| 10 | USERS | 10.10.10.0/24 | 10.10.10.1 |
-| 20 | SERVERS | 10.10.20.0/24 | 10.10.20.1 |
-| 30 | GUEST | 10.10.30.0/24 | 10.10.30.1 |
-| 99 | MGMT | 10.10.99.0/24 | 10.10.99.1 |
+| 검증 항목 | 결과 |
+| --- | --- |
+| VLAN, Trunk, STP, LACP | 통과 |
+| HSRP 및 OSPF/BFD의 역할·경로 전환과 복귀 | 통과 |
+| DHCP 주소 할당 및 Relay | 통과 |
+| VLAN 간 통신, PAT, Guest 접근 제어 | 주요 기능 통과 |
+| 관리 단말 SSH | Core1 허용·거부 대조 통과 |
+| 설정 유지 | Core1 재기동 확인, 전체 랩 미검증 |
+| DHCP Snooping | 동적 바인딩 생성 실패 |
+| DAI, IP Source Guard | 적용 보류 |
 
-## Documentation
+DHCP 패킷 반복 현상의 원인은 확정하지 않았다. 장애 전환 시간과 단말의 연속 통신 손실은 측정하지 않았으며, 전체 랩 재기동 시험은 수행하지 않았다. 외부망 시험은 실제 인터넷이 아닌 랩 내부의 ISP Loopback을 대상으로 진행하였다.
 
-- [Address Plan](Address-Planning/ip-plan.md)
-- [Implementation Guide](Documentation/Implementation_Guide.md)
-- [Troubleshooting & Lessons Learned](Documentation/Troubleshooting_and_Lessons_Learned.md)
-- [Configuration Files](Configuration_Files/)
-- [Lab](Lab/)
-- [Verification](Verification/)
+## 프로젝트 문서
 
-## Project Skills
-
-- Enterprise network design
-- Cisco IOS configuration
-- Multi-vendor implementation
-- High availability and network security
-- Linux image optimization
-- Verification and troubleshooting
+| 문서 | 내용 |
+| --- | --- |
+| [IP 주소 설계](Address-Planning/ip-plan.md) | VLAN, IP 주소, DHCP 범위 및 인터페이스 연결 |
+| [구축 가이드](Documentation/Implementation_Guide.md) | 구축 절차 및 설계 판단 |
+| [검증 결과](Verification/CML-Verification-Results.md) | 기능 시험, CLI 출력 및 패킷 캡처 |
+| [장애 분석 및 배운 점](Documentation/Troubleshooting_and_Lessons_Learned.md) | 장애 현상, 조치와 결과 |
+| [설정 파일](Configuration_Files/) | 장비 및 서버 설정 |
+| [CML 실습 파일](Lab/) | 실습 환경 재현 |
