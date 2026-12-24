@@ -14,7 +14,6 @@ Cisco CML과 Containerlab에서 기업 캠퍼스 네트워크를 구축했습니
 
 ![Cisco CML 구성도 — Edge 라우터와 코어 스위치 2대, 액세스 스위치 2대의 이중 연결 및 VLAN별 게이트웨이](./Campus-Network-CML/Topology/Topology.png)
 
-core1의 업링크만 끊었을 때는 core1이 HSRP Active를 유지하고 기본 경로가 core2를 경유하도록 바뀌었습니다. core1을 정지했을 때는 core2가 HSRP Active와 STP Root 역할을 넘겨받았습니다.
 
 [장애 전환 및 접근 제어 검증 기록](./Campus-Network-CML/Verification/CML-Verification-Results.md) · [NetBox 장비 및 IP 주소 관리](./Campus-Network-CML/NetBox/README.md)
 
