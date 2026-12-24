@@ -80,6 +80,7 @@ DHCP 패킷 반복 현상의 원인은 확정하지 않았다. 장애 전환 시
 | 문서 | 내용 |
 | --- | --- |
 | [IP 주소 설계](Address-Planning/ip-plan.md) | VLAN, IP 주소, DHCP 범위 및 인터페이스 연결 |
+| [NetBox 자산 및 IP 주소 관리](NetBox/README.md) | 장비와 포트 연결, VLAN, IP 주소, HSRP 그룹 등록 내역 |
 | [구축 가이드](Documentation/Implementation_Guide.md) | 구축 절차 및 설계 판단 |
 | [검증 결과](Verification/CML-Verification-Results.md) | 기능 시험, CLI 출력 및 패킷 캡처 |
 | [장애 분석 및 배운 점](Documentation/Troubleshooting_and_Lessons_Learned.md) | 장애 현상, 조치와 결과 |
