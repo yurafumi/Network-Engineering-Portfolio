@@ -32,10 +32,4 @@ Cisco CML과 Containerlab에서 기업 캠퍼스 네트워크를 구축했습니
 
 ## 향후 구현 계획 — 본사·지사 간 VPN
 
-기본 장비 설정을 진행 중입니다. 이후 다음 순서로 본사와 지사를 연결하고 장애 복구를 시험할 계획입니다.
-
-1. 본사와 지사의 Edge 라우터를 ISP와 eBGP로 연결하고 경로 필터링을 적용합니다.
-2. IKEv2로 IPsec을 구성하고 GRE 터널을 통해 본사와 지사 간 통신을 확인합니다.
-3. 터널에서 OSPF와 eBGP를 차례로 구성해 장애 복구 시간을 비교합니다.
-
-DNS, NTP, Syslog, TFTP 등 중앙 서비스 구성 계획은 [단계별 구현 및 검증 목록](./Multi-Site-Network-Containerlab/Documentation/Implementation.md)에 정리했습니다.
+기본 장비 설정을 진행 중입니다. 본사와 지사를 연결하고 장애 복구를 시험할 계획입니다.
