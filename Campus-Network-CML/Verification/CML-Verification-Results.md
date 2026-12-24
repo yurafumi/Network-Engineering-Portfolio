@@ -348,10 +348,7 @@ Core1을 Stop/Start한 이후 HSRP, STP, LACP 역할 및 동작이 복구되었�
 
 - DHCP 패킷 반복 현상과 상태 변동의 근본 원인
 - DHCP Snooping의 실제 차단 기능, DAI/IP Source Guard
-- 정량적인 장애 감지 및 수렴 시간, 단말 연속 통신 손실
-- Po1 단일 멤버와 Transit SVI 단독 장애
-- 전체 랩 재기동, Core2 Active 상태의 Guest ACL, 나머지 장비의 v2 SSH 허용·거부
-- 동일 조건의 Containerlab/CML 정량 성능 비교
+- 동일 조건의 Containerlab/CML 성능 비교
 
 ## 원본 증빙 목록
 
