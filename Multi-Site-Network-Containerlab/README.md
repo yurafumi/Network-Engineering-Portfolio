@@ -1,7 +1,7 @@
 # Multi-Site Network with Containerlab
 
-containerlab으로 구축한 본사(HQ)–지사(Branch) 기업망입니다. HQ는 코어 스위치 두 대로 게이트웨이를 이중화하고,
-ISP를 경유하는 사이트 간 IPsec VPN으로 지사를 연결합니다. 서비스와 보안 구성까지 포함하며
+containerlab으로 구축한 본사(HQ)–지사(Branch) 기업망입니다. HQ에서는 코어 스위치 두 대로 게이트웨이를 이중화합니다.
+ISP를 경유하는 사이트 간 IPsec VPN으로 지사를 연결합니다. 서비스와 보안 설정도 포함했습니다.
 YAML과 config만으로 같은 랩을 재현할 수 있습니다.
 
 > 진행 상황은 [Implementation](Documentation/Implementation.md)의 섹션별 `Status`를 참고하세요.
@@ -20,7 +20,7 @@ YAML과 config만으로 같은 랩을 재현할 수 있습니다.
 | Tools | containerlab, Docker |
 | Nodes | Arista cEOS 4.37.0F, FRRouting, 자체 서비스 이미지 |
 
-cEOS 이미지는 라이선스 문제로 레포에 포함하지 않습니다. 준비 방법은 [How to Run](#how-to-run)을 참고하세요.
+cEOS 이미지는 라이선스 문제로 저장소에 포함하지 않습니다. 준비 방법은 [How to Run](#how-to-run)을 참고하세요.
 
 ## IP Addressing
 

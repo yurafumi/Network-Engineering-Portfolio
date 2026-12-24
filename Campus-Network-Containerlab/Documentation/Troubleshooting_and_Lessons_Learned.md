@@ -1,23 +1,23 @@
 # Troubleshooting & Lessons Learned
 
-구축하면서 겪은 문제는 발생 즉시 아래 형식으로 기록합니다.
+구축 중 문제가 생기면 바로 아래 형식으로 기록합니다.
 
 ## Issue 1 – L3 Routed Link 수정
 
 ### Problem
-초기 계획에 Routed p2p Link를 /30 네트워크로 기획해서 ip 주소를 낭비
+초기 설계에서 Routed p2p Link에 /30을 할당해 IP 주소를 낭비했다.
 
 ### Root Cause
-관성적으로 L3 Router 간 연결을 /30 네트워크로 해버렸다.
+L3 Router 간 연결에 관성적으로 /30을 사용했다.
 
 ### Solution
-기획을 /31 대역으로 수정, ip주소 재설정
+설계를 /31 대역으로 바꾸고 IP 주소를 다시 설정했다.
 
 ### Verification
 P2P routed link이므로 RFC 3021 기반 /31 사용
 
 ### Lesson Learned
-- /30 대역에서 /31 대역으로 수정 후 네트워크/브로드캐스트 주소를 절약해서 기존 라우팅만으로 .11까지 사용되었던 것을 .5 까지 절약할 수 있었다.
+- /30에서 /31로 바꾸면서 네트워크와 브로드캐스트에 쓰던 주소를 아꼈다. 라우팅 링크에 할당한 마지막 주소는 .11에서 .5로 줄었다.
 
 ## Issue 2 — MSTP Root 선출과 포트 역할별 보호 정책
 ### Problem
@@ -27,7 +27,7 @@ P2P routed link이므로 RFC 3021 기반 /31 사용
 초기 구성에서 스위치들의 MST0 우선순위가 모두 32768로 같았다. 우선순위가 같으면 Bridge ID의 MAC 주소가 선출을 결정하므로 Access2가 Root가 됐다.
 
 ### Solution
-- Core 1에 root primary, Core 2에 root secondary를 적용했다. priority 값을 직접 지정할 수 도 있었지만 설정을 읽을 때 각 코어의 의도된 역할을 바로 파악할 수 있도록 역할이 드러나는 명령을 선택했다.
+- Core 1에 root primary, Core 2에 root secondary를 적용했다. priority 값을 직접 지정할 수도 있었지만 설정만 읽어도 각 코어의 역할을 알 수 있도록 이 명령을 선택했다.
 - 단말 포트 보호. PC와 서버가 연결된 포트에 PortFast를 적용하고 BPDU Guard는 전역 기본값으로 설정했다. 전역 설정은 PortFast 상태인 포트에 적용되므로 단말 포트에 스위치가 연결되어 BPDU가 들어오면 해당 포트를 차단할 수 있다. 
 - Root 보호. 코어에서 액세스 스위치로 향하는 포트에는 Root Guard를 개별 적용했다. 해당 포트가 superior BPDU를 받으면 root-inconsistent 상태로 전환되어 그 포트를 통해 Root 역할이 액세스 계층으로 넘어가는 것을 막는다.
 - 미사용 포트 처리. 이번 토폴로지에서 확인한 포트는 모두 링크에 사용 중이어서 별도로 shutdown할 포트가 없다. 물리 장비에서 같은 구성을 적용할 때는 토폴로지와 실제 포트 목록을 대조해 미사용 포트를 식별한다.
@@ -44,7 +44,7 @@ VLAN은 브로드캐스트 도메인을 나누고, MSTP는 이중 링크에서 L
 OSPF 설정 중 라우터간 exSTART 상태가 발생. (neighbor관계는 되었으나 라우팅 광고 교환 전)
 
 ### Root Cause
-Containerlab의 veth 인터페이스(FRR이 이것을 상속)와 Arista cEOS의 L3 인터페이스 간 기본 MTU 설정 차이로 인해 cEOS의 MTU 설정은 1500, FRRouting MTU 는 9500 이었다.
+Arista cEOS의 L3 인터페이스와 FRR이 상속한 Containerlab의 veth 인터페이스는 기본 MTU가 달랐다. cEOS는 1500, FRRouting은 9500이었다.
 
 ### Solution
 랩재배포시 동일한 설정 유지를 위해 YAML 파일을 수정하였다.
@@ -64,7 +64,7 @@ interface 설정에서 MTU 1500 을 확인
 랩 재배포 후 설정 유지 여부 확인
 
 ### Lesson Learned
-- MTU값을 랩의 확장성을 위해 최대치로 하려했으나 배포 호환성을 위해서 기본값으로 통일하는 선택을 했다.
+- 랩의 확장성을 고려해 MTU를 최대치로 설정하려 했지만 배포 호환성을 우선해 기본값으로 통일했다.
 - 멀티벤더 환경에서는 동일한 표준 프로토콜을 사용하더라도 장비별 기본 설정값이 다를 수 있다.
 - MTU는 단순한 인터페이스 설정값이 아니라 라우팅 프로토콜의 동작 및 데이터 전송 효율에 영향을 미치는 네트워크 설계 요소이다.
 
@@ -121,7 +121,7 @@ PING 10.10.20.1 (10.10.20.1) 56(84) bytes of data.
 ```
 
 ### Lesson Learned
-- DHCP 서버를 위해 서버의 IP를 고정하는 과정에서 미리 입력 실수를 찾아낸것이 다행이었다.
+- DHCP 서버의 IP를 고정할 때 입력 실수를 미리 발견해 다행이었다.
 나중에 자동화 배포를 위해서도 YAML 파일을 작성하는데 있어서는 충분한 사전 검증이 필요하다.
 
 
@@ -279,7 +279,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 PAT를 설정하는 과정에서 기존 cEOS-lab 4.37.0F의 L3 포트에서는 ip nat 명령이 인식되지 않았다. 
 
 ### Root Cause
-cEOS 내부의 지원 제한 원인까지는 확인하지 못했다. 아마도 cEOS-lab 버전의 제한과 물리적 NAT 동작을 하는 arista 장비의 특성때문이라 생각된다.
+cEOS 내부의 지원 제한 원인까지는 확인하지 못했다. cEOS-lab 버전의 제한과 NAT를 처리하는 Arista 물리 장비의 특성 때문으로 추정한다.
 
 ### Solution
 기존 버전을 campus-frr-baseline 태그로 보존하고 Containerlab에서 MikroTik CHR로 교체했다. ISP는 FRR로 유지했다. 
@@ -318,10 +318,10 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 - 후보의 필수 조건은 장비 CLI에서 OSPF와 PAT를 모두 구성할 수 있고, Containerlab에 배포할 수 있을 것이었다. 여기에 이미지 준비 과정, 비용, 현재 VM의 메모리 여유를 비교했다.
 
-- 그 중 조건에 부합하는 건 VyOS 와 MikroTik RouterOS 였는데 배포 용이성과 메모리 자원을 고려하여 MikroTik을 선택했다. 실제로 RAM 할당량이 cEOS 2GB 에 비해 대폭 줄어든 400mb 정도이다.
+- 조건에 맞는 후보는 VyOS와 MikroTik RouterOS였다. 배포 편의성과 메모리 사용량을 고려해 MikroTik을 선택했다. 실제로 RAM 할당량이 cEOS 2GB 에 비해 대폭 줄어든 400mb 정도이다.
 하지만 무료 라이센스 기능의 한계로 속도 제한 1mbps가 걸려있다.
 
-- 이런 문제를 사전 예방 하기 위해선 처음 설계가 중요할 것이다. 앞으로 이런 것들을 경험을 통해 더알아가고 싶다.
+- 이런 문제를 미리 막으려면 초기 설계가 중요할 것이다. 앞으로 경험을 쌓으면서 더 알아가고 싶다.
 
 
 ## cEOS-lab SVI ACL 제한으로 인한 ACL Alternative
@@ -350,4 +350,4 @@ ACL 적용 위치를 Core 스위치의 SVI에서 Access1의 Ethernet4 인터페�
 ### Lessons Learned
 
 - ACL 적용 위치는 장비의 기능 지원 범위와 네트워크 구조를 함께 고려하여 결정해야 한다.
-- 앞단에 ACL을 사용하면 코어 스위치 전환과 관계없이 보안 정책을 유지할 수 있다. 또한 GUEST 연결 포트가 추가될 경우 해당 포트에도 ACL을 적용해야 한다. (유지보수의 용이함 저하)
+- 앞단에 ACL을 사용하면 코어 스위치 전환과 관계없이 보안 정책을 유지할 수 있다. 다만 GUEST 연결 포트를 추가할 때마다 해당 포트에도 ACL을 적용해야 해 유지보수가 번거롭다.

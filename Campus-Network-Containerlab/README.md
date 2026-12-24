@@ -4,7 +4,7 @@
 
 containerlab으로 구축한 이중화 기업 캠퍼스 네트워크입니다.
 
-collapsed core 구조를 기반으로 다음을 중점으로 설계했습니다.
+Collapsed Core 구조를 채택하고 다음 항목에 중점을 뒀습니다.
 
 - High core availability
 - Network segmentation

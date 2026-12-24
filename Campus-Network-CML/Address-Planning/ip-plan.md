@@ -1,6 +1,6 @@
 # IP 주소 설계
 
-기존 Containerlab의 IPv4 주소 체계를 사용하되, CML v2의 VLAN 및 실제 인터페이스 매핑을 기준으로 정리하였다.
+기존 Containerlab의 IPv4 주소 체계를 유지했다. VLAN과 인터페이스는 CML v2의 실제 연결에 맞춰 정리했다.
 
 ## 장비 목록
 
@@ -84,7 +84,7 @@ VLAN 1에는 단말 포트를 할당하지 않으며 트렁크 허용 목록에�
 | pc-user | eth0 | 10 | DHCP | 10.10.10.1 |
 | pc-guest | eth0 | 30 | DHCP | 10.10.30.1 |
 
-관리 트래픽은 VLAN 99의 In-Band 관리망을 사용한다. 별도의 OOB 주소는 할당하지 않았다.
+관리 트래픽은 VLAN 99의 In-Band 관리망으로 보낸다. 별도의 OOB 주소는 할당하지 않았다.
 
 ## DHCP 주소 할당 범위
 

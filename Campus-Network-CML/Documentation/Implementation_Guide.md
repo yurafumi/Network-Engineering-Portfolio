@@ -1,6 +1,6 @@
 # 구축 가이드
 
-Cisco CML 환경에서 네트워크를 구축한 순서와 구성 이유를 정리하였다. 장비별 전체 명령어는 [설정 파일](../Configuration_Files/)에, 주소 및 포트 정보는 [IP 주소 설계](../Address-Planning/ip-plan.md)에 기록하였다. 실제 동작 여부는 [검증 결과](../Verification/CML-Verification-Results.md)에서 관리한다.
+Cisco CML 환경에서 네트워크를 구축한 순서와 구성 이유를 정리하였다. 장비별 전체 명령어는 [설정 파일](../Configuration_Files/)에, 주소 및 포트 정보는 [IP 주소 설계](../Address-Planning/ip-plan.md)에 기록하였다. 기능별 동작 여부는 [검증 결과](../Verification/CML-Verification-Results.md)에 기록한다.
 
 ## 01. 실습 환경 구성
 
@@ -78,7 +78,7 @@ Object Tracking은 실습 환경의 지원 제약으로 적용하지 않았다. 
 - [x] VLAN 10 및 30의 주소 할당 범위 설정
 - [x] 두 Core의 해당 SVI에 DHCP Relay 설정
 
-DHCP 서버를 서버 VLAN에 배치하여 주소 할당을 중앙 관리하였다. 두 Core에서 DHCP Relay를 수행하도록 설정해 한쪽 Core의 장애 상황도 고려하였다. 각 DHCP 범위에 해당 VLAN의 HSRP 가상 IP를 기본 게이트웨이로 전달하도록 설정하였다.
+DHCP 서버를 서버 VLAN에 배치하여 주소 할당을 중앙 관리하였다. 한쪽 Core의 장애에 대비해 두 Core 모두에 DHCP Relay를 설정했다. 각 DHCP 범위에 해당 VLAN의 HSRP 가상 IP를 기본 게이트웨이로 전달하도록 설정하였다.
 
 ## 08. 외부망 통신 및 PAT 구성
 
@@ -87,7 +87,7 @@ DHCP 서버를 서버 VLAN에 배치하여 주소 할당을 중앙 관리하였�
 - [x] NAT Inside / Outside 인터페이스 지정
 - [x] NAT-INSIDE ACL 및 NAT Overload 구성
 
-Users와 Guest VLAN만 PAT 대상으로 지정하여 하나의 외부 IP 주소를 공유하도록 구성하였다. 서버 VLAN과 관리 VLAN은 PAT 대상에 포함하지 않았다. NAT 대상 선택 ACL과 트래픽 접근 제어 ACL은 역할이 다른 설정이다.
+Users와 Guest VLAN만 PAT 대상으로 지정하여 하나의 외부 IP 주소를 공유하도록 구성하였다. 서버 VLAN과 관리 VLAN은 PAT 대상에 포함하지 않았다. NAT 대상 선택 ACL은 변환할 트래픽을 지정하고 트래픽 접근 제어 ACL은 통신을 허용하거나 차단한다.
 
 외부 통신 시험의 목적지는 랩 내부 ISP Loopback이다.
 
@@ -108,4 +108,4 @@ DHCP Snooping은 Access1의 클라이언트 VLAN에서 활성화하고 Core 방�
 
 ## 검증 및 완료 범위
 
-체크박스는 구성 작업의 수행 여부를 나타낸다. 설정을 적용한 것과 실제 기능이 검증된 것은 구분한다. 기능별 판정과 미완료 시험은 [검증 결과](../Verification/CML-Verification-Results.md)에 기록하였다.
+체크박스는 설정을 적용했는지만 표시한다. 실제 기능이 동작하는지는 별도로 검증한다. 기능별 판정과 미완료 시험은 [검증 결과](../Verification/CML-Verification-Results.md)에 기록하였다.

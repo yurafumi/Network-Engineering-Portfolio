@@ -3,7 +3,7 @@
 ## Overview
 
 이 문서는 Redundant Enterprise Campus Network를 구축한 과정을 정리합니다.
-기본 설정에서 시작해 스위칭, 라우팅, 네트워크 서비스, 보안, 검증 순서로 계층적으로 진행합니다.
+기본 설정을 마친 뒤 스위칭, 라우팅, 네트워크 서비스, 보안 순으로 구성하고 검증합니다.
 
 ---
 
@@ -23,7 +23,7 @@
 
 # Implementation Strategy
 
-한 번에 한 계층씩 구성하고, 각 단계를 검증한 뒤 다음 단계로 넘어갑니다.
+각 계층의 동작을 확인한 뒤 다음 단계로 넘어갑니다.
 문제가 생기면 [Troubleshooting & Lessons Learned](Troubleshooting_and_Lessons_Learned.md)에 바로 기록합니다.
 
 # 1. Basic Device Configuration
@@ -108,7 +108,7 @@
 
 # 9. Verification
 
-각 기술을 구현할 때마다 개별 검증을 하고, 마지막에 종단 간 테스트와 장애 테스트를 진행합니다.
+각 기술을 구현할 때마다 검증하고 마지막에 종단 간 통신과 장애 상황을 테스트합니다.
 출력은 [Verification/](../Verification/)에 기록합니다.
 
 - [x] 인터페이스 상태

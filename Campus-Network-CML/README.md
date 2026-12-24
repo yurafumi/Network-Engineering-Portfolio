@@ -2,9 +2,9 @@
 
 ## 프로젝트 개요
 
-Cisco Modeling Labs(CML)를 활용하여 이중화된 기업 캠퍼스 네트워크를 구축하였다. VLAN을 통한 네트워크 분리, 게이트웨이와 업링크 이중화, 동적 라우팅, DHCP, PAT, 접근 제어를 구현하고 장비의 CLI 및 Wireshark를 통해 주요 기능을 검증하였다.
+Cisco Modeling Labs(CML)에서 기업 캠퍼스 네트워크를 구축하고 게이트웨이와 업링크를 이중화했다. VLAN으로 네트워크를 분리하고 동적 라우팅, DHCP, PAT, 접근 제어를 구현했다. 장비 CLI와 Wireshark로 주요 기능을 검증했다.
 
-기존 [Containerlab 프로젝트](../Campus-Network-Containerlab/)와 동일한 요구사항을 Cisco 환경에서 재구현하여 벤더별 설정 및 가상 실습 환경의 차이를 비교하였다.
+기존 [Containerlab 프로젝트](../Campus-Network-Containerlab/)와 같은 요구사항을 Cisco 환경에서 구현했다. 두 프로젝트에서 벤더별 설정과 가상 실습 환경이 어떻게 다른지 비교했다.
 
 - 구축 상태: 주요 기능 구축 및 검증 완료
 - 검증 기간: 2026-12-22 ~ 2026-12-23
@@ -14,7 +14,7 @@ Cisco Modeling Labs(CML)를 활용하여 이중화된 기업 캠퍼스 네트워
 
 ![캠퍼스 네트워크 구성도](Topology/Topology.png)
 
-Collapsed Core 구조를 사용하여 Core와 Access 계층을 이중 연결하였다.
+Collapsed Core 구조에서 Core와 Access 계층을 이중으로 연결했다.
 
 ## 실습 환경
 
