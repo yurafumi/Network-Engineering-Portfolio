@@ -8,7 +8,7 @@ Cisco CML과 Containerlab에서 기업 캠퍼스 네트워크를 구축했습니
 | --- | --- | --- |
 | [Campus Network (Cisco CML)](./Campus-Network-CML/) | HSRP·OSPF 장애 전환 시험, DHCP 장애 분석, 게스트망 접근 제어 검증 | In progress |
 | [Campus Network (Containerlab)](./Campus-Network-Containerlab/) | Arista cEOS, FRRouting, MikroTik CHR 연동과 관리망·실습망 경로 분리 | In progress |
-| [Multi-Site Network (Containerlab)](./Multi-Site-Network-Containerlab/) | ISP를 경유하는 본사·지사 간 GRE over IPsec VPN | Planned |
+| [Multi-Site Network (Containerlab)](./Multi-Site-Network-Containerlab/) | 본사·지사 간 네트워크 연결 | Planned |
 
 ## Cisco CML 캠퍼스 네트워크 구성도
 
@@ -29,7 +29,3 @@ Cisco CML과 Containerlab에서 기업 캠퍼스 네트워크를 구축했습니
 | Infrastructure Management | NetBox (IPAM, DCIM) |
 | Lab Environment | Cisco CML-Free 2.11, Containerlab, Docker, RHEL 9 |
 | Network OS & Software | Cisco IOS, Arista cEOS, MikroTik RouterOS (CHR), FRRouting |
-
-## 향후 구현 계획 — 본사·지사 간 VPN
-
-기본 장비 설정을 진행 중입니다. 본사와 지사를 연결하고 장애 복구를 시험할 계획입니다.
